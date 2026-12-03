@@ -99,6 +99,7 @@ A indicação da tabela de rotas não executa a autorização. A verificação o
 | GET | `/api/solicitacoes/:protocolo/historico` | Consultar histórico | 200 | Sessão |
 | POST | `/api/solicitacoes/:protocolo/historico` | Acrescentar comentário/anexo | 200 | Sessão |
 | GET | `/api/solicitacoes/:protocolo/arquivo3d` | Baixar modelo 3D | 200 | Sessão |
+| GET | `/api/solicitacoes/:protocolo/historico/:indice/anexo` | Abrir/baixar anexo do histórico | 200 | Sessão |
 
 ## Operações e condições específicas
 
@@ -626,13 +627,13 @@ Consultar histórico. A interface pode inverter a apresentação. Autores são r
 
 **Corpo:** não é necessário.
 
-**Resposta 200:** Lista de eventos públicos em ordem de registro.
+**Resposta 200:** Lista de eventos públicos em ordem de registro. Eventos com anexo gravado pela versão atual trazem `anexo: {nome, formato, tamanho, tipo, url}`; anexos antigos aparecem apenas na descrição.
 
 **Impedimentos específicos:** 404: solicitação ausente ou sem visibilidade.
 
 ### POST `/api/solicitacoes/:protocolo/historico`
 
-Acrescentar comentário/anexo. JSON ou multipart com campo arquivo opcional. Com arquivo, o tipo efetivo é Anexo; sem arquivo, é Comentário. O anexo fica em disco, sem rota própria de download.
+Acrescentar comentário/anexo. JSON ou multipart com campo arquivo opcional. Com arquivo, o tipo efetivo é Anexo; sem arquivo, é Comentário. O anexo aceita modelos 3D (STL, OBJ, 3MF, STEP/STP, IGES/IGS), imagens (PNG, JPG/JPEG, WEBP, GIF) e PDF, até 50 MiB; fica em disco e sua referência é gravada no evento.
 
 **Caminho:** `protocolo`. Protocolo público codificado na URL.
 
@@ -640,7 +641,7 @@ Acrescentar comentário/anexo. JSON ou multipart com campo arquivo opcional. Com
 
 **Resposta 200:** Objeto público do evento criado.
 
-**Impedimentos específicos:** 404: solicitação ausente ou sem visibilidade. 422: mensagem vazia sem arquivo.
+**Impedimentos específicos:** 404: solicitação ausente ou sem visibilidade. 422: mensagem vazia sem arquivo, formato de anexo não suportado ou anexo maior que 50 MiB.
 
 ### GET `/api/solicitacoes/:protocolo/arquivo3d`
 
@@ -653,6 +654,18 @@ Baixar modelo 3D. Lê uploads/arquivos3d após conferir o nome e o acesso. O con
 **Resposta 200:** Bytes com Content-Type do arquivo e Content-Disposition attachment.
 
 **Impedimentos específicos:** 404: sem visibilidade, sem referência ou arquivo local ausente.
+
+### GET `/api/solicitacoes/:protocolo/historico/:indice/anexo`
+
+Abrir ou baixar o anexo de um evento do histórico. Rota acrescentada na versão Node, sem equivalente na referência Python. O conteúdo não vem como JSON.
+
+**Caminho:** `protocolo`. Protocolo público codificado na URL. `indice`. Posição do evento no histórico (a partir de 0), como na `url` devolvida pelo histórico.
+
+**Corpo:** não é necessário.
+
+**Resposta 200:** Bytes com o Content-Type definido pela extensão e `X-Content-Type-Options: nosniff`. Imagens e PDF usam Content-Disposition inline; os demais formatos, attachment.
+
+**Impedimentos específicos:** 404: sem visibilidade, evento sem anexo referenciado ou arquivo local ausente.
 
 ## Campos de entrada
 

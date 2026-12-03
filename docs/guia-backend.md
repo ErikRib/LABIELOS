@@ -64,7 +64,7 @@ backend/
 | `configuracao.js` | Localiza o projeto e lê opções do processo e dos arquivos .env. Evita repetir configurações e expor segredos no código. |
 | `banco.js` | Cria MongoClient, conecta, executa ping e fornece referências às coleções existentes. Não popula nem apaga o banco ao iniciar. |
 | `servidor.js` | Integra banco, rotas e HTTP; começa a escutar a porta e encerra os recursos ao receber os sinais do processo. |
-| `rotas/indice.js` | Tabela dos 53 métodos/caminhos. Indica função, status de sucesso e perfil previsto. A verificação efetiva do acesso ocorre nos controladores/serviços. |
+| `rotas/indice.js` | Tabela dos 54 métodos/caminhos. Indica função, status de sucesso e perfil previsto. A verificação efetiva do acesso ocorre nos controladores/serviços. |
 | `controladores/autenticacao.js` | Recebe pedidos de cadastro, login, perfil, foto, cargo, códigos, troca de credenciais e exclusão da conta. |
 | `controladores/organizacoes.js` | Busca organizações e administra dados, pedidos de ingresso, membros e endereços. |
 | `controladores/recursos.js` | Gerencia materiais/impressoras e monta a consulta de parceiros; recebe contato e solicita envio de e-mail. |
@@ -345,7 +345,7 @@ Postman é um cliente HTTP: ele faz pedidos à API e mostra status, headers e co
 
 A representação atual da coleção em `postman/` utiliza YAML. No workspace local do Postman, selecione o ambiente, confira `base_url` e configure as contas. Exportações JSON importáveis podem ser produzidas separadamente pelo gerador `postman:generate`; elas não estão presentes na distribuição atual. Requisições de escrita alteram o banco configurado e exigem ambiente de teste apropriado. As variáveis evitam repetir endereços, IDs e sessões. O login captura o token do cookie. Operações de fabricante e solicitante usam sessões separadas; rotas genéricas usam a sessão escolhida.
 
-As 59 requisições cobrem as 53 rotas e variantes de arquivos/perfis. Os scripts conferem status e campos das respostas. Ao enviar arquivo, selecione um arquivo local e deixe Postman gerar o Content-Type com boundary. Siga [postman/README.md](../postman/README.md): não execute todas as requisições em sequência sem preparar estados, pois há ações alternativas e exclusões.
+As 60 requisições cobrem as 54 rotas e variantes de arquivos/perfis. Os scripts conferem status e campos das respostas. Ao enviar arquivo, selecione um arquivo local e deixe Postman gerar o Content-Type com boundary. Siga [postman/README.md](../postman/README.md): não execute todas as requisições em sequência sem preparar estados, pois há ações alternativas e exclusões.
 
 **Um teste que deu certo comprova aquele cenário, não todos os casos possíveis.** Uma resposta 200 não garante, sozinha, que o conteúdo ou a permissão esteja correto; por isso também usamos asserções sobre dados, estados e isolamento.
 

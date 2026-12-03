@@ -50,7 +50,7 @@ Os registros de desenvolvimento documentam uma execução anterior com 10 testes
 
 Na estrutura atual, os cenários HTTP e de segurança locais são aprovados, mas o teste de contrato encontra a ausência dos exports JSON do Postman: há 9 aprovações e 1 falha por ENOENT. A representação disponível está em YAML. A verificação de contrato exige os JSON produzidos por `postman:generate`; sua ausência é uma pendência de preparação dos artefatos, não evidência de erro na autenticação.
 
-As 53 rotas são exercitadas no cenário HTTP principal. Testes com banco simulado verificam as regras e os formatos cobertos; não demonstram todos os recursos do MongoDB. A execução opcional em Atlas utiliza bancos temporários e permissões distintas. Entrega real de e-mails, uso visual completo do navegador e execução pelo aplicativo Postman não são comprovados pelos transportes simulados.
+As 54 rotas são exercitadas no cenário HTTP principal. Testes com banco simulado verificam as regras e os formatos cobertos; não demonstram todos os recursos do MongoDB. A execução opcional em Atlas utiliza bancos temporários e permissões distintas. Entrega real de e-mails, uso visual completo do navegador e execução pelo aplicativo Postman não são comprovados pelos transportes simulados.
 
 Uma leitura anterior de metadados registrou 3 entradas de arquivo, 37 chunks e 8.971.245 bytes declarados no bucket antigo. Na mesma leitura, as seis solicitações tinham abertura/ultima_atualizacao textuais, e as 13 coleções listadas não apresentavam validator. São observações de uma amostra em determinado momento, não invariantes do banco nem prova de origem dos arquivos.
 

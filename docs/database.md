@@ -96,7 +96,7 @@ Não existe JWT nem coleção `sessions` usada por este código. Logout remove a
 
 `retirada` contém `local`, `endereco`, `instrucoes`, `parceiro`, `telefone`, `data`. `ajuste` conserva `motivo`, `data` e autoria interna. Eventos usam `data`, `tipo`, `titulo`, `descricao`, `autor`, `autor_user_id`, `autor_org_id`. Nomes atuais são resolvidos pelos IDs, com texto histórico como alternativa quando o registro foi removido. O retorno público não expõe todos os campos internos.
 
-Anexos de histórico são gravados no disco e mencionados na descrição. O código atual não oferece uma rota própria de download desses anexos nem grava o objeto `anexo` proposto no planejamento antigo.
+Anexos de histórico são gravados em `backend/uploads/arquivos3d/` com nome aleatório. Na versão atual, o evento recebe `anexo: {nome, formato, tamanho, arquivo_disco, content_type}`, e o download ocorre por `GET /api/solicitacoes/:protocolo/historico/:indice/anexo`. Anexos gravados antes dessa versão não têm referência no evento e continuam apenas mencionados na descrição.
 
 ## Materiais, impressoras e contador
 

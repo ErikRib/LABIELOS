@@ -101,7 +101,7 @@ O site fica disponível em `http://127.0.0.1:8000/html/login.html`. O terminal d
 | `npm run db:indexes` | Confirmação manual dos índices previstos |
 | `npm run postman:generate` | Geração dos exports JSON a partir das rotas e dos exemplos |
 
-O teste de contrato depende de `postman/LABIELOS.postman_collection.json` e `postman/LABIELOS.postman_environment.json`. O diretório atual contém a representação nativa do Postman em YAML; a ausência dos exports JSON causa falha desse teste, independentemente do funcionamento HTTP. A geração dos exports é uma operação separada de preparação dos artefatos. Os cenários HTTP locais exercitam as 53 rotas; a suíte não comprova entrega real de e-mails nem validação visual completa.
+O teste de contrato depende de `postman/LABIELOS.postman_collection.json` e `postman/LABIELOS.postman_environment.json`. O diretório atual contém a representação nativa do Postman em YAML; a ausência dos exports JSON causa falha desse teste, independentemente do funcionamento HTTP. A geração dos exports é uma operação separada de preparação dos artefatos. Os cenários HTTP locais exercitam as 54 rotas; a suíte não comprova entrega real de e-mails nem validação visual completa.
 
 ## Limitações conhecidas
 
