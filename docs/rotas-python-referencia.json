@@ -1,0 +1,267 @@
+﻿[
+    {
+        "method":  "POST",
+        "path":  "/api/auth/login",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/auth/register",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/me",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "PATCH",
+        "path":  "/api/me",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "PATCH",
+        "path":  "/api/me/memberships/:membership_id/cargo",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "DELETE",
+        "path":  "/api/me",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/me/photo",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/me/photo",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/me/email/start",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/me/email/confirm",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/me/password",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/auth/logout",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/auth/email/verify/start",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/auth/email/verify/confirm",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/auth/password/forgot",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/auth/password/verify",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/auth/password/reset",
+        "file":  "auth.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/contato",
+        "file":  "contato.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/impressoras",
+        "file":  "impressoras.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/impressoras",
+        "file":  "impressoras.py"
+    },
+    {
+        "method":  "PATCH",
+        "path":  "/api/impressoras/:id",
+        "file":  "impressoras.py"
+    },
+    {
+        "method":  "DELETE",
+        "path":  "/api/impressoras/:id",
+        "file":  "impressoras.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/materiais",
+        "file":  "materiais.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/materiais",
+        "file":  "materiais.py"
+    },
+    {
+        "method":  "PATCH",
+        "path":  "/api/materiais/:id",
+        "file":  "materiais.py"
+    },
+    {
+        "method":  "DELETE",
+        "path":  "/api/materiais/:id",
+        "file":  "materiais.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/organizations",
+        "file":  "organizations.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/organizations/:org_id",
+        "file":  "organizations.py"
+    },
+    {
+        "method":  "PATCH",
+        "path":  "/api/organizations/:org_id",
+        "file":  "organizations.py"
+    },
+    {
+        "method":  "DELETE",
+        "path":  "/api/organizations/:org_id",
+        "file":  "organizations.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/organizations/:org_id/requests",
+        "file":  "organizations.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/organizations/:org_id/requests/:membership_id",
+        "file":  "organizations.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/organizations/:org_id/members",
+        "file":  "organizations.py"
+    },
+    {
+        "method":  "PATCH",
+        "path":  "/api/organizations/:org_id/members/:membership_id",
+        "file":  "organizations.py"
+    },
+    {
+        "method":  "DELETE",
+        "path":  "/api/organizations/:org_id/members/:membership_id",
+        "file":  "organizations.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/organizacao/enderecos",
+        "file":  "organizations.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/parceiros",
+        "file":  "parceiros.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/solicitacoes",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/solicitacoes",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/fila",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/solicitacoes/:protocolo",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "PATCH",
+        "path":  "/api/solicitacoes/:protocolo",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/solicitacoes/:protocolo/aceitar",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/solicitacoes/:protocolo/devolver",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/solicitacoes/:protocolo/iniciar-producao",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/solicitacoes/:protocolo/material-recebido",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/solicitacoes/:protocolo/concluir-producao",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/solicitacoes/:protocolo/aprovar",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/solicitacoes/:protocolo/reprovar",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/solicitacoes/:protocolo/historico",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "POST",
+        "path":  "/api/solicitacoes/:protocolo/historico",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/solicitacoes/:protocolo/arquivo3d",
+        "file":  "solicitacoes.py"
+    },
+    {
+        "method":  "GET",
+        "path":  "/api/health",
+        "file":  "app.py"
+    }
+]

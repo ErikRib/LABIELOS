@@ -1,0 +1,45 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/organizations/{{org_id}}/members"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Cookie
+      value: labielos_session={{session}}
+      description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "membership_id": "6b0d08e959fbd347a21b30ee",
+          "user_id": "6b0d08e959fbd347a21b30ec",
+          "nome": "Pessoa",
+          "sobrenome": "2",
+          "email": "pessoa2@example.test",
+          "job_title": "Coordenador",
+          "role": "admin",
+          "membership_status": "active",
+          "joined_at": "2026-11-30T05:26:01.946"
+        },
+        {
+          "membership_id": "6b0d08ea59fbd347a21b30f0",
+          "user_id": "6b0d08ea59fbd347a21b30ef",
+          "nome": "Pessoa",
+          "sobrenome": "3",
+          "email": "pessoa3@example.test",
+          "job_title": "",
+          "role": "member",
+          "membership_status": "active",
+          "joined_at": "2026-11-30T05:26:02.098"
+        }
+      ]
+order: 1000

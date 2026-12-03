@@ -1,0 +1,20 @@
+{
+  "modulosComparados": 24,
+  "estruturaLogicaPreservada": true,
+  "criterio": "AST: mesmos fluxos, operadores, valores, campos de objetos e métodos externos; permitidas somente renomeações locais, aliases, caminhos e comentários",
+  "arquivosProtegidosPorHash": 85,
+  "postman": 59,
+  "dependenciasDiretas": [
+    "mongodb"
+  ],
+  "importsLocaisValidos": true,
+  "referenciasDeEscopoConferidas": 3735,
+  "rotasPreservadas": 53,
+  "testesLocaisAprovados": 8,
+  "testesAtlasAprovados": 4,
+  "inicializacaoRealVerificada": true,
+  "portaDeVerificacao": "efemera (PORT=0 somente no processo de teste)",
+  "escritasNoBancoOriginal": false,
+  "backupNodeEntradasVerificadas": 127,
+  "nodePortatilPreservado": true
+}

@@ -18,7 +18,7 @@
    Depende de prototipo.js para: usuarioLogado, escaparHTML(), formatarTamanhoArquivo(),
    carregarSolicitacoes() e as funções de re-renderização das tabelas.
 
-   Contrato do envio: ver docs/backend.md, "POST /api/solicitacoes".
+   Contrato do envio: ver docs/integracao-backend.md, rota POST /api/solicitacoes.
 */
 
 const NOVA_ETAPAS = [
@@ -28,10 +28,10 @@ const NOVA_ETAPAS = [
   { titulo: 'Envio', rotulo: 'Envio', subtitulo: '' }
 ];
 
-// Formatos aceitos e tamanho máximo do arquivo 3D (o back-end deve
-// validar os mesmos limites — ver docs/backend.md).
+// Formatos e limite do modelo 3D conferidos na interface; o servidor também deve
+// validar o arquivo recebido — ver docs/integracao-backend.md.
 const NOVA_FORMATOS_3D = ['stl', 'obj', '3mf', 'step', 'stp', 'iges', 'igs'];
-const NOVA_TAMANHO_MAX_3D = 200 * 1024 * 1024; // 200 MB
+const NOVA_TAMANHO_MAX_3D = 50 * 1024 * 1024; // 50 MiB; a interface apresenta o limite como 50 MB.
 
 const NOVA_CATEGORIAS = ['Órtese', 'Prótese', 'Adaptação', 'Dispositivo assistivo', 'Peça de reposição'];
 const NOVA_MATERIAIS_PADRAO = ['PLA', 'PETG', 'TPU', 'ABS', 'Nylon', 'Resina'];
@@ -121,7 +121,7 @@ function templateNovaSolicitacao() {
                   accept="${NOVA_FORMATOS_3D.map(f => '.' + f).join(',')}" aria-describedby="ajudaArquivo3d">
                 <span class="dropzone-icone" aria-hidden="true">3D</span>
                 <span class="dropzone-texto"><strong>Clique para escolher</strong> ou arraste o arquivo aqui</span>
-                <small class="campo-ajuda" id="ajudaArquivo3d">Opcional. STL, OBJ, 3MF, STEP/STP ou IGES/IGS — até 200 MB.</small>
+                <small class="campo-ajuda" id="ajudaArquivo3d">Opcional. STL, OBJ, 3MF, STEP/STP ou IGES/IGS — até 50 MB.</small>
               </label>
               <div class="arquivo-escolhido" data-arquivo-escolhido hidden>
                 <span class="anexo-icone" aria-hidden="true">3D</span>
@@ -270,7 +270,7 @@ function definirArquivo(arquivo) {
   if (arquivo) {
     const ext = arquivo.name.split('.').pop().toLowerCase();
     if (!NOVA_FORMATOS_3D.includes(ext)) { erro.textContent = 'Formato não suportado. Use STL, OBJ, 3MF, STEP/STP ou IGES/IGS.'; return; }
-    if (arquivo.size > NOVA_TAMANHO_MAX_3D) { erro.textContent = 'Arquivo maior que 200 MB.'; return; }
+    if (arquivo.size > NOVA_TAMANHO_MAX_3D) { erro.textContent = 'Arquivo maior que 50 MB.'; return; }
   }
   novaArquivo = arquivo || null;
   const escolhido = novaQ('[data-arquivo-escolhido]');
@@ -362,7 +362,7 @@ async function enviarNovaSolicitacao() {
   const campos = camposNovaSolicitacao();
   let corpo;
   if (novaArquivo) {
-    // multipart/form-data: listas vão como JSON em texto (ver docs/backend.md).
+    // multipart/form-data: campos estruturados são serializados como texto quando necessário (ver docs/integracao-backend.md).
     corpo = new FormData();
     Object.entries(campos).forEach(([chave, valor]) => corpo.append(chave, Array.isArray(valor) ? JSON.stringify(valor) : valor));
     corpo.append('arquivo3d', novaArquivo);

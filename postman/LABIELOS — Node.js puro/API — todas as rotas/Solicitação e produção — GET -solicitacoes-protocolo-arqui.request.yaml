@@ -1,0 +1,22 @@
+$kind: http-request
+name: Solicitação e produção — GET /solicitacoes/:protocolo/arquivo3d
+description: "Acesso: session. Sucesso esperado: 200. "
+url: "{{base_url}}/api/solicitacoes/{{protocolo_url}}/arquivo3d"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+  - key: Cookie
+    value: labielos_session={{session}}
+    description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status esperado: 200', () => pm.response.to.have.status(200));
+      pm.test('Arquivo recebido', () => pm.expect(pm.response.text().length).to.be.above(0));
+      const cookie = pm.response.headers.get('Set-Cookie'); if (cookie) { const m = /labielos_session=([^;]*)/.exec(cookie); if (m) pm.environment.set('session', m[1]); }
+    language: text/javascript
+examples: ./.resources/Solicitação e produção — GET -solicitacoes-protocolo-arqui.resources/examples
+order: 53000

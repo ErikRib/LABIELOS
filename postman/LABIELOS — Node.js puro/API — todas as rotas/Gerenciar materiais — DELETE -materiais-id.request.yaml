@@ -1,0 +1,22 @@
+$kind: http-request
+name: Gerenciar materiais — DELETE /materiais/:id
+description: "Acesso: fabricante. Sucesso esperado: 204. Esta operação remove dados. Use somente registros descartáveis de teste."
+url: "{{base_url}}/api/materiais/{{material_id}}"
+method: DELETE
+headers:
+  - key: Accept
+    value: application/json
+  - key: Cookie
+    value: labielos_session={{session_fabricante}}
+    description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status esperado: 204', () => pm.response.to.have.status(204));
+      pm.test('Sem corpo', () => pm.expect(pm.response.text()).to.eql(''));
+      const cookie = pm.response.headers.get('Set-Cookie'); if (cookie) { const m = /labielos_session=([^;]*)/.exec(cookie); if (m) pm.environment.set('session', m[1]); }
+    language: text/javascript
+examples: ./.resources/Gerenciar materiais — DELETE -materiais-id.resources/examples
+order: 32000

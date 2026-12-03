@@ -1,0 +1,31 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/me/photo"
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Cookie
+      value: labielos_session={{session}}
+      description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: photo
+        src: []
+        description: Selecione JPG, PNG ou WebP, até 2 MB.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "message": "Foto atualizada."
+      }
+order: 1000

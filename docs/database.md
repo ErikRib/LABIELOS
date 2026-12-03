@@ -1,278 +1,148 @@
-# Banco de dados — MongoDB Atlas
+# Banco de dados — implementação atual do LABIELOS
 
-Este documento descreve as coleções que a API (`backend/`) lê e grava no
-banco `labielos_db` do MongoDB Atlas. Os nomes de coleção e de campo abaixo
-são os usados no código ([`backend/database.py`](../backend/database.py) e
-rotas em `backend/routes/`). Os formatos que a API devolve (JSON) estão em
-[`integracao-backend.md`](./integracao-backend.md); aqui está o que é
-**guardado**.
+Este documento descreve os campos gravados pela implementação Node.js em `backend/`. Adotamos o MongoDB Atlas e mantemos `labielos_db` como banco padrão. A estrutura apresentada corresponde aos documentos atuais; propostas de evolução são identificadas separadamente.
 
-Convenções: `_id` é `ObjectId`, e as referências (`*_id`) também, salvo
-indicação contrária. Datas são `datetime` em UTC; o front recebe
-`"dd/mm/aaaa"` ou `"dd/mm/aaaa hh:mm"`, e a formatação é feita na API.
-Campos marcados **derivado** não são guardados: a API calcula na resposta.
+Usamos **MongoDB com o driver oficial para Node.js (`mongodb`)**, sem Mongoose. `backend/banco.js` usa MongoClient; `backend/utilitarios/validacao.js` aplica as regras de entrada. A aplicação não instala validadores JSON Schema no Atlas. Índices de unicidade e TTL controlam, respectivamente, duplicidade e expiração; não substituem a validação dos campos de entrada.
 
-## Visão geral
+## Tipos e convenções reais
 
-| Coleção | Para quê |
+- `_id` e referências de usuários/organizações/recursos são normalmente BSON ObjectId. Há exceções intencionais: sessões, contadores e códigos usam identificadores string.
+- Expiração de sessões/códigos, cadastro de usuários/organizações e datas dos vínculos usam BSON Date (instante UTC).
+- **As datas de solicitações e eventos são strings brasileiras**, não BSON Date: `abertura` é `dd/mm/aaaa`; `ultima_atualizacao`, `concluida_em`, `historico.data`, datas de retirada/ajuste/recebimento usam `dd/mm/aaaa hh:mm` quando preenchidas. `prazo` é texto ou `A definir`.
+- Materiais e impressoras usam `atualizado_em` como string ISO gerada por `new Date().toISOString()`; não é BSON Date.
+- Campos em português e inglês coexistem por compatibilidade com os dados e a API, incluindo `user_id`, `org_id` e `job_title`. A nomenclatura interna em português não modifica essas chaves persistidas.
+
+## Coleções usadas pelo Node
+
+| Coleção | Uso |
 |---|---|
-| `usuarios` | contas (identidade pessoal) |
-| `organizacoes` | organizações solicitantes e fabricantes |
-| `memberships` | vínculo usuário ↔ organização (papel e aprovação) |
-| `sessoes` | sessões de login (cookie `labielos_session`) |
-| `codigos_verificacao_cadastro` | código de confirmação de e-mail no cadastro |
-| `codigos_recuperacao` | código de recuperação de senha |
-| `solicitacoes` | solicitações, com o `historico` embutido |
-| `contadores` | sequência que gera o protocolo público (`#0001`) |
-| `impressoras` | impressoras de cada fabricante |
-| `materiais` | estoque de materiais para doação de cada fabricante |
-| `fotos_perfil` | foto de perfil de cada usuário |
-| GridFS `arquivos` (`arquivos.files` + `arquivos.chunks`) | modelos 3D e anexos do histórico |
+| `usuarios` | Conta, hash da senha, dados de perfil e troca de e-mail pendente |
+| `organizacoes` | Solicitantes e fabricantes, dados institucionais e endereços |
+| `memberships` | Vínculo entre usuário/organização, papel, cargo, aprovação e status |
+| `sessoes` | Autenticação por cookie opaco |
+| `solicitacoes` | Pedido, produção, retirada, ajuste, arquivo referenciado e histórico |
+| `materiais` | Estoque de doação pertencente ao fabricante |
+| `impressoras` | Equipamentos cadastrados pelo fabricante |
+| `contadores` | Sequência do protocolo público das solicitações |
+| `codigos_recuperacao` | Código temporário para recuperar senha |
+| `codigos_verificacao_cadastro` | Confirmação do e-mail antes do cadastro |
+| `fotos_perfil` | Foto do usuário como BSON binário |
+| `fornecedores` | Referência declarada em banco.js, sem rota CRUD própria no código atual |
 
-## Índices
-
-Criados por [`backend/criar_indices.py`](../backend/criar_indices.py)
-(pode ser executado mais de uma vez sem duplicar nada):
-
-| Coleção | Índice | Motivo |
-|---|---|---|
-| `usuarios` | `email` (único) | login por e-mail |
-| `organizacoes` | `cnpj` (único, parcial `status = "active"`) | CNPJ não se repete entre organizações ativas |
-| `memberships` | `user_id`; `org_id` | vínculos de um usuário / de uma organização |
-| `solicitacoes` | `protocolo` (único); `requerente_org_id`; `atribuido_org_id` | identificador público e filtros por organização |
-| `materiais`, `impressoras` | `org_id` | recursos sempre filtrados pela organização dona |
-| `sessoes` | `expira_em` (TTL) | sessão vencida some sozinha |
-| `codigos_recuperacao`, `codigos_verificacao_cadastro` | `expira_em` (TTL) | código vencido some sozinho |
+A lista identifica as coleções referenciadas pelo código. O Atlas pode conter outras coleções, inclusive buckets de arquivos de implementações anteriores, cuja origem e utilização exigem análise própria.
 
 ## `usuarios`
 
-| Campo | Tipo | Observação |
-|---|---|---|
-| `nome`, `sobrenome` | string | |
-| `email` | string | **índice único**, guardado em minúsculas |
-| `senha_hash` | string | PBKDF2-SHA256 com sal individual (`pbkdf2$<sal>$<hash>`), nunca a senha |
-| `telefone` | string | opcional |
-| `foto_arquivo`, `foto_atualizada_em` | string, datetime | referência à foto em `fotos_perfil`; a data serve de cache-busting |
-| `pendente_novo_email`, `pendente_codigo_email`, `pendente_codigo_expira` | string, string, datetime | só durante a troca de e-mail (código vale 15 min); removidos ao confirmar |
-| `criado_em` | datetime | |
+| Campo | Tipo e função |
+|---|---|
+| `_id` | ObjectId |
+| `nome`, `sobrenome`, `email`, `telefone` | Strings; login usa e-mail em minúsculas |
+| `senha_hash` | `pbkdf2$salt$hash`: PBKDF2-HMAC-SHA256, salt aleatório de 16 bytes, 200.000 iterações e resultado de 32 bytes |
+| `criado_em` | BSON Date |
+| `foto_arquivo` | Nome/referência de compatibilidade ou null; não contém a imagem |
+| `foto_atualizada_em` | BSON Date, quando há upload; usada para atualizar o cache da foto |
+| `pendente_novo_email`, `pendente_codigo_email` | Strings temporárias da troca de e-mail, quando pendente |
+| `pendente_codigo_expira` | BSON Date; troca de e-mail usa 15 minutos |
 
-## `organizacoes`
+O campo real é `senha_hash`, não `password_hash`. O código **não usa Argon2 nem bcrypt**. A verificação de senhas é compatível com os hashes existentes nesse formato.
 
-| Campo | Tipo | Observação |
-|---|---|---|
-| `nome` | string | |
-| `cnpj` | string | 14 dígitos; **único entre organizações ativas** |
-| `tipo` | `"organizacao"` \| `"fabricante"` | `organizacao` = solicitante; **não editável** |
-| `email_institucional`, `telefone_institucional` | string | |
-| `enderecos` | lista | **só fabricante** (pelo menos 1). Solicitante: sempre `[]`. Ver abaixo |
-| `status` | `"active"` | a remoção apaga o documento (ver "Remoção de organização") |
-| `criado_em` | datetime | |
+## `organizacoes` e `memberships`
 
-Cada item de `enderecos` é um **local de retirada** (e de entrega de
-material):
+Organização: `_id`, `nome`, `tipo` (`organizacao`/`fabricante`), `status`, `cnpj`, `email_institucional`, `telefone_institucional`, `enderecos` e `criado_em`. CNPJ é normalizado para 14 dígitos; o back-end confere comprimento e unicidade, sem calcular dígitos verificadores; esse cálculo está presente no front-end.
 
-```json
-{ "id": "uuid", "nome": "Sede", "cep": "01310-100", "logradouro": "Avenida Paulista",
-  "numero": "1000", "complemento": "Sala 12", "bairro": "Bela Vista", "cidade": "São Paulo", "uf": "SP" }
-```
+Endereços de fabricante têm `id` string UUID, `nome`, `cep`, `logradouro`, `numero`, `complemento`, `bairro`, `cidade`, `uf`. O primeiro cadastro é `Sede`; complementos podem ser vazios. A edição impede nomes repetidos. Solicitantes são cadastradas com `enderecos: []`.
 
-- O endereço do cadastro vira o primeiro item, com `nome="Sede"`.
-- `nome` é obrigatório e não pode se repetir dentro da organização. Os
-  outros campos são obrigatórios, exceto `complemento`.
-- A "cidade" exibida em Parceiros vem do **primeiro** endereço
-  (`"São Paulo - SP"`).
+Vínculo: `_id`, `user_id` e `org_id` ObjectId, `role` (`admin`/`member`), `status` (`pending`/`active`/`rejected`/`removed`), `justification`, `job_title`, `created_at`, e, conforme o fluxo, `joined_at`, `approved_by` e `approved_at`. Essas datas são BSON Date; `approved_by` é ObjectId ou null.
 
-**Derivados** (não guardar): disponibilidade do parceiro, impressoras
-livres, tecnologias e materiais disponíveis. São calculados a partir de
-`impressoras` e `materiais` (ver `GET /api/parceiros`).
-
-## `memberships`
-
-| Campo | Tipo | Observação |
-|---|---|---|
-| `user_id`, `org_id` | ObjectId | indexados separadamente |
-| `role` | `"admin"` \| `"member"` | quem cria a organização nasce `admin` |
-| `status` | `"pending"` \| `"active"` \| `"rejected"` \| `"removed"` | organização nova: `active` na hora; ingresso em existente: `pending` até um admin aprovar |
-| `job_title`, `justification` | string | do cadastro |
-| `created_at`, `joined_at` | datetime | |
-| `approved_by`, `approved_at` | ObjectId, datetime | quem aprovou ou recusou o ingresso |
-
-Remover um membro, ou excluir a própria conta, marca `status="removed"`;
-não apaga o documento. A organização não pode ficar sem nenhum admin ativo.
+Remover um membro marca o vínculo como `removed`. **Remover uma organização é exclusão definitiva**, após impedir demandas pendentes: apaga organização, vínculos, impressoras e materiais próprios; preserva solicitações concluídas e os textos históricos. O vínculo de membro usa remoção lógica; a exclusão de organização tem comportamento distinto e definitivo.
 
 ## `sessoes`
 
-| Campo | Tipo | Observação |
-|---|---|---|
-| `_id` | string | o próprio token aleatório do cookie HttpOnly |
-| `user_id` | ObjectId | |
-| `criado_em`, `expira_em` | datetime | validade de 30 dias, **índice TTL** em `expira_em` |
+| Campo | Tipo e função |
+|---|---|
+| `_id` | Novas sessões: string `sha256:<64 caracteres hexadecimais>`, derivada do token aleatório |
+| `user_id` | ObjectId do usuário |
+| `criado_em`, `expira_em` | BSON Date; validade mantida em 30 dias |
 
-As sessões são revogadas ao trocar a senha ou o e-mail e quando o usuário
-fica sem nenhum vínculo ativo.
+O cookie HttpOnly `labielos_session` recebe o token bruto de 32 bytes aleatórios em base64url. **Novos documentos guardam apenas o hash SHA-256**, não o segredo reutilizável do cookie. O hash persistido não é aceito como cookie.
 
-## `codigos_verificacao_cadastro` e `codigos_recuperacao`
+Compatibilidade: sessões criadas pela implementação anterior à proteção por hash podem ter o token bruto em `_id`. Elas continuam sendo verificadas por leitura, sem migração automática, e podem ser encerradas normalmente. Portanto, a proteção nova não apaga retroativamente o segredo dos registros antigos: a eliminação desse risco depende da expiração, da revogação pelos fluxos existentes ou de uma ação administrativa específica.
 
-| Campo | Tipo | Observação |
-|---|---|---|
-| `_id` | string | o e-mail (um código por e-mail) |
-| `codigo` | string | 6 dígitos |
-| `expira_em` | datetime | 10 minutos, **índice TTL** |
-| `verificado` | bool | `true` depois que o código é conferido |
+Não existe JWT nem coleção `sessions` usada por este código. Logout remove a sessão atual; troca de senha/e-mail, recuperação e regras de remoção de vínculo/organização revogam sessões conforme a implementação.
 
-## `contadores`
+## Códigos e fotos
 
-Um documento `{_id: "solicitacoes", seq: <int>}`. Cada nova solicitação
-incrementa `seq` de forma atômica (`find_one_and_update` com `$inc`) e o
-valor vira o protocolo (`#0007`).
+`codigos_recuperacao` e `codigos_verificacao_cadastro` usam `_id` igual ao e-mail em minúsculas, `codigo` string de seis dígitos, `expira_em` BSON Date e `verificado` booleano. A validade é de 10 minutos. Os códigos ainda são guardados em texto; **não há code_hash, HMAC ou contador de tentativas implementado**. O modo demonstração pode devolver códigos quando o e-mail não é enviado; `DEMO_CODES=false` desativa sua exposição na resposta. A exposição demonstrativa e a ausência de limitação de tentativas restringem a adequação desse mecanismo a ambientes de produção.
+
+`fotos_perfil` usa `_id` igual ao ObjectId do usuário, `conteudo` BSON binário e `mime`. Aceita PNG, JPEG ou WebP até `2 * 1024 * 1024` bytes (2 MiB). Há leitura alternativa para fotos antigas em `backend/uploads/fotos/`.
 
 ## `solicitacoes`
 
-| Campo | Tipo | Observação |
-|---|---|---|
-| `protocolo` | string `"#NNNN"` | **índice único**; sequencial (coleção `contadores`) |
-| `solicitacao` | string | título |
-| `requerente_org_id`, `requerente_nome` | ObjectId → `organizacoes` (`organizacao`), string | o nome é cópia de respaldo; a API resolve o nome atual pelo id |
-| `atribuido_org_id`, `atribuido_nome` | ObjectId → `organizacoes` (`fabricante`) ou `null`, string ou `null` | `null` = na fila global; preenchido no aceite |
-| `prioridade` | `"Baixa"` \| `"Média"` \| `"Alta"` | |
-| `status` | ver fluxo abaixo | |
-| `categoria`, `material`, `descricao` | string | `material` é o desejado pelo solicitante (texto livre; `"A definir"` se vazio) |
-| `abertura` | string `"dd/mm/aaaa"` | horário de Brasília |
-| `prazo` | string `"dd/mm/aaaa"` ou `"A definir"` | |
-| `arquivo3d` | objeto ou `null` | `{nome, formato, tamanho (texto, ex. "2.4 MB"), arquivo_id, content_type}`; `arquivo_id` aponta para o GridFS `arquivos` |
-| `producao` | objeto ou `null` | preenchido em "Iniciar produção" (ver abaixo) |
-| `retirada` | objeto ou `null` | preenchido em "Concluir produção" |
-| `ajuste` | objeto ou `null` | última devolução para ajuste |
-| `concluida_em` | string `"dd/mm/aaaa hh:mm"` ou `null` | quando o solicitante aprova a peça |
-| `ultima_atualizacao` | string `"dd/mm/aaaa hh:mm"` | |
-| `historico` | lista embutida | ver abaixo |
-
-**Fluxo de `status`:**
-
-```
-Aberta (fila) → Em análise → [Aguardando material] → Em produção → Pronta para retirada → Concluída
-                     │ devolver à fila                    ▲ reprovar (ajuste) ─┘   aprovar (só o solicitante)
-                     ▼
-                  Aberta
-```
-
-`Aguardando material` só existe quando o material é fornecido pelo
-solicitante. Cada transição tem rota própria e deve ser **atômica**:
-`find_one_and_update` com o status esperado no filtro.
-
-**`producao`:**
-
-```json
-{ "impressora": { "id": "<ObjectId impressora>", "nome": "Bancada 1", "modelo": "Prusa MK4", "tecnologia": "FDM" },
-  "material": { "origem": "doacao", "id": "<ObjectId material>", "nome": "PLA · Branco", "tipo": "Filamento",
-                "unidade": "kg", "quantidade_usada": 0.5 } }
-```
-
-```json
-{ "impressora": { ... },
-  "material": { "origem": "solicitante", "nome": "500 g de TPU 95A, preto", "especificacao": "500 g de TPU 95A, preto",
-                "entrega": { "local": "Sede", "endereco": "<texto>" }, "recebido_em": null } }
-```
-
-- Impressora e material ficam como **cópia resumida** (além do id), para o
-  histórico não mudar se a impressora ou o material forem editados ou
-  removidos.
-- `quantidade_usada` acumula cada conclusão. Se a peça voltar para ajuste e
-  for concluída de novo, soma.
-
-**`retirada`:**
-`{local, endereco (texto copiado do endereço escolhido), instrucoes, parceiro, telefone, data}`.
-
-**`ajuste`:**
-`{motivo, data, autor}`. Fica até a próxima conclusão da produção.
-
-**`historico`:** um item por evento, em ordem cronológica:
-
-| Campo | Observação |
+| Campo | Tipo/função real |
 |---|---|
-| `data` | string `"dd/mm/aaaa hh:mm"` (Brasília) |
-| `tipo` | `Criação`, `Atribuição`, `Status`, `Edição`, `Comentário`, `Anexo`, `Retirada`, `Aprovação`, `Devolução` |
-| `titulo`, `descricao` | texto mostrado na linha do tempo |
-| `autor_user_id`, `autor_org_id`, `autor` | ids do autor + texto "Nome (Organização)" copiado como respaldo |
-| `anexo` | opcional, `{id, nome, content_type}` (arquivo no GridFS) |
+| `_id` | ObjectId |
+| `protocolo` | String `#0001`, obtida de `contadores` |
+| `solicitacao`, `prioridade`, `categoria`, `material`, `descricao` | Strings de entrada; prioridade limitada a Baixa/Média/Alta |
+| `requerente_org_id`, `requerente_nome` | ObjectId da solicitante e nome histórico |
+| `atribuido_org_id`, `atribuido_nome` | ObjectId/nome do fabricante ou null |
+| `status` | Aberta, Em análise, Aguardando material, Em produção, Pronta para retirada ou Concluída |
+| `abertura`, `prazo`, `ultima_atualizacao` | Strings, conforme as convenções no início deste documento |
+| `concluida_em` | String brasileira com hora ou null |
+| `arquivo3d` | Metadados do arquivo em disco ou null, descritos abaixo |
+| `producao`, `retirada`, `ajuste` | Objetos ou null |
+| `historico` | Lista embutida de eventos |
 
-Os eventos de status (aceite, produção iniciada, aguardando material,
-material recebido, disponível para retirada, aprovação, devolução) são
-gerados **pela API**. Comentários e anexos vêm de
-`POST .../historico`.
+`producao.impressora` tem `id` string, `nome`, `modelo`, `tecnologia`. Na doação, `producao.material` tem `origem`, `id` string, `nome`, `tipo`, `quantidade_usada`. No material fornecido, tem `origem`, `nome`, `especificacao`, `entrega: {local, endereco}` e `recebido_em`. Os IDs dessas cópias resumidas são strings, embora as referências principais dos documentos utilizem ObjectId.
 
-Índices: ver a seção "Índices" no início deste documento.
+`retirada` contém `local`, `endereco`, `instrucoes`, `parceiro`, `telefone`, `data`. `ajuste` conserva `motivo`, `data` e autoria interna. Eventos usam `data`, `tipo`, `titulo`, `descricao`, `autor`, `autor_user_id`, `autor_org_id`. Nomes atuais são resolvidos pelos IDs, com texto histórico como alternativa quando o registro foi removido. O retorno público não expõe todos os campos internos.
 
-## `impressoras`
+Anexos de histórico são gravados no disco e mencionados na descrição. O código atual não oferece uma rota própria de download desses anexos nem grava o objeto `anexo` proposto no planejamento antigo.
 
-| Campo | Tipo | Observação |
-|---|---|---|
-| `org_id` | ObjectId → `organizacoes` (`fabricante`) | índice |
-| `nome`, `modelo` | string | |
-| `tecnologia` | `FDM` \| `SLA` \| `DLP` \| `SLS` \| `Outra` | |
-| `largura_mm`, `profundidade_mm`, `altura_mm` | int ou `null` | volume de impressão |
-| `materiais` | string | materiais compatíveis (texto livre) |
-| `status` | `Disponível` \| `Em uso` \| `Em manutenção` \| `Inativa` | a API muda para `Em uso` ao iniciar a produção e volta para `Disponível` ao concluir (se não houver outra produção nela) |
-| `observacoes` | string | |
-| `atualizado_em` | string ISO 8601 (UTC) | |
+## Materiais, impressoras e contador
 
-## `materiais` (estoque para doação)
+- `materiais`: `_id`, `org_id` ObjectId, `org_nome`, `org_cidade`, `material`, `tipo`, `cor`, `quantidade`, `unidade`, `estoque_minimo`, `observacoes`, `situacao`, `atualizado_em`. A situação é calculada **e persistida**, não apenas derivada na resposta. A conclusão de produção pode atualizar quantidade/situação sem renovar `atualizado_em`; portanto, esse campo não constitui auditoria completa das baixas de estoque.
+- `impressoras`: `_id`, `org_id` ObjectId, `nome`, `modelo`, `tecnologia`, dimensões `largura_mm`/`profundidade_mm`/`altura_mm`, `materiais`, `status`, `observacoes`, `atualizado_em`. Esse cadastro não implementa os campos automáticos `updated_by`/`created_at`.
+- `contadores`: `_id: "solicitacoes"`, `seq` numérico. `findOneAndUpdate` com `$inc` obtém o próximo protocolo.
 
-| Campo | Tipo | Observação |
-|---|---|---|
-| `org_id` | ObjectId → `organizacoes` (`fabricante`) | índice |
-| `material` | string (≤ 60) | ex.: PLA, PETG |
-| `tipo` | `Filamento` \| `Resina` \| `Pó` \| `Outro` | |
-| `cor` | string | |
-| `quantidade` | número ≥ 0 | **baixada pela API** ao concluir uma produção com material doado (`quantidade_usada`) |
-| `unidade` | `kg` \| `g` \| `L` \| `mL` \| `un` | |
-| `estoque_minimo` | número ou `null` | |
-| `observacoes` | string | |
-| `atualizado_em` | string ISO 8601 (UTC) | |
+## Armazenamento local dos modelos 3D
 
-`situacao` (`Disponível`, `Estoque baixo` ou `Esgotado`) é **derivada** de
-`quantidade` e `estoque_minimo`. A solicitante lê os itens de todos os
-fabricantes ativos; o fabricante lê e escreve só os seus.
+O limite é **`50 * 1024 * 1024` bytes (50 MiB)**, apresentado na interface como 50 MB, equivalente a 52.428.800 bytes. Extensões: STL, OBJ, 3MF, STEP/STP, IGES/IGS.
 
-## Arquivos
+O arquivo vai para `backend/uploads/arquivos3d/`, com nome aleatório. No documento:
 
-Os arquivos 3D (`stl, obj, 3mf, step, stp, iges, igs`, até 200 MB cada) e os anexos
-do histórico ficam em **GridFS, bucket `arquivos`** (coleções
-`arquivos.files` e `arquivos.chunks`). A solicitação guarda a referência em
-`arquivo3d.arquivo_id`; cada evento com anexo guarda
-`anexo: {id, nome, content_type}`. O download passa pela API
-(`GET /api/solicitacoes/{protocolo}/arquivo3d` e
-`GET /api/solicitacoes/{protocolo}/anexos/{anexo_id}`), que confere a
-visibilidade.
+```json
+{
+  "nome": "peca-exemplo.stl",
+  "formato": "STL",
+  "tamanho": "1.2 MB",
+  "arquivo_disco": "identificador-aleatorio.stl",
+  "content_type": "application/octet-stream"
+}
+```
 
-A foto de perfil (até 2 MB) fica na coleção **`fotos_perfil`**
-(`_id` = id do usuário, `conteudo` em bytes, `mime`); o usuário guarda só
-`foto_arquivo` e `foto_atualizada_em` (usado para cache-busting).
+`arquivo_disco` é uma referência local, não `file_id` de GridFS. A API verifica autenticação/visibilidade e lê os bytes do disco no download. O limite BSON de 16 MiB não é o limite desse arquivo: **os bytes do modelo não são inseridos no documento da solicitação**. O documento e seu histórico continuam sujeitos ao limite BSON.
 
-Nada é gravado em disco no servidor — assim, todas as máquinas que usam o
-mesmo banco enxergam os mesmos arquivos (ver [`backend.md`](./backend.md),
-seção 13). Registros antigos com `arquivo_disco` ainda são lidos de
-`backend/uploads/` como respaldo.
+Se o servidor for transferido, é necessário copiar/montar também a pasta de uploads e manter backup consistente com o banco. Copiar o projeto completo com os uploads pode transferi-los; o que não existe é sincronização automática desses bytes pelo Atlas. GridFS ou armazenamento de objetos são alternativas futuras, não funcionalidades atuais.
 
-## Remoção de organização (hard delete)
+O driver suporta GridFS, mas o Node deste projeto não instancia GridFSBucket nem acessa `arquivos.files`/`arquivos.chunks`. A eventual existência dessas coleções no Atlas não comprova que o sistema atual as usa nem que seja seguro apagá-las. A origem e os consumidores precisam ser verificados antes de qualquer limpeza.
 
-Remover uma organização (`DELETE /api/organizations/{org_id}`, só admin):
-- **apaga** o documento em `organizacoes`;
-- apaga todos os `memberships`, `impressoras` e `materiais` dela;
-- revoga as sessões de quem ficou sem vínculo ativo;
-- mantém `solicitacoes`, para preservar o histórico. Como a solicitação
-  guarda os ids, o nome passa a aparecer como "Organização removida".
+Referência: a [documentação oficial do GridFS](https://www.mongodb.com/docs/manual/core/gridfs/) explica o limite BSON de 16 MiB e a separação entre metadados e chunks.
 
-É bloqueada (`409`) se houver trabalho em andamento:
-- solicitante: qualquer status diferente de `Concluída`;
-- fabricante: `Em análise`, `Aguardando material`, `Em produção` ou
-  `Pronta para retirada`.
+## Índices realmente previstos pelo script
 
-## Notas
+`backend/scripts/criar-indices.js` define os seguintes índices:
 
-- Crie os índices na inicialização da API, ou por migração.
-- Em produção, aplique migrações controladas e mantenha backups.
-- Não guarde senhas, tokens ou códigos em texto puro.
-- Registros antigos com `organizacoes.endereco` (objeto único) devem ser
-  migrados para `enderecos: [{id, nome: "Sede", ...endereco}]` nos
-  fabricantes e `[]` nas solicitantes.
+- `usuarios.email`: único.
+- `organizacoes.cnpj`: único, parcial para `status: "active"`.
+- `memberships.user_id` e `memberships.org_id`: separados; **o script não declara índice composto único**.
+- `solicitacoes.protocolo`: único; índices separados em `requerente_org_id` e `atribuido_org_id`.
+- `materiais.org_id` e `impressoras.org_id`.
+- `sessoes.expira_em`, `codigos_recuperacao.expira_em`, `codigos_verificacao_cadastro.expira_em`: TTL com `expireAfterSeconds: 0`.
+
+A inicialização não altera índices. A execução do script é uma operação administrativa que pode modificar o banco configurado e exige avaliação prévia dos índices e dados existentes.
+
+## Limitações e evolução do modelo
+
+Ordenar `dd/mm/aaaa` como texto não produz ordem cronológica. O MongoDB permite converter datas em uma agregação, mas isso não equivale a armazenar BSON Date e consultar intervalos/índices cronológicos diretamente. A listagem/fila atual ordena por `_id` decrescente: aproxima a criação, não a última atualização. Datas devem ser padronizadas em uma migração planejada, com preservação do formato público e verificação de dados antigos.
+
+A nomenclatura em dois idiomas constitui uma limitação de manutenção. O protocolo e o histórico dependem dos campos existentes; uma eventual padronização requer migração planejada, preservando referências e o contrato público.

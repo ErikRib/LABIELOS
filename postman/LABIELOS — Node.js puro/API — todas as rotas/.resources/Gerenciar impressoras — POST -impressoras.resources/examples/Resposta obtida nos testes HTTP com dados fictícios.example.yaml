@@ -1,0 +1,50 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/impressoras"
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Cookie
+      value: labielos_session={{session_fabricante}}
+      description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "nome": "Impressora de teste",
+        "modelo": "Modelo acadêmico",
+        "tecnologia": "FDM",
+        "largura_mm": 200,
+        "profundidade_mm": 200,
+        "altura_mm": 200,
+        "materiais": "PLA",
+        "status": "Disponível",
+        "observacoes": ""
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "id": "6b0d08ea59fbd347a21b30f2",
+        "nome": "Impressora 1",
+        "modelo": "",
+        "tecnologia": "FDM",
+        "largura_mm": null,
+        "profundidade_mm": null,
+        "altura_mm": null,
+        "materiais": "",
+        "status": "Disponível",
+        "observacoes": "",
+        "atualizado_em": "2026-11-30T05:26:02.143Z"
+      }
+order: 1000

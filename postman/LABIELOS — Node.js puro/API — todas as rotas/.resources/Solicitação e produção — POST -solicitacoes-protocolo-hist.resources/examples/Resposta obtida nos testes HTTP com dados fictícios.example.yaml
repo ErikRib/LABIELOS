@@ -1,0 +1,37 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/solicitacoes/{{protocolo_url}}/historico"
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Cookie
+      value: labielos_session={{session}}
+      description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "tipo": "Comentário",
+        "mensagem": "Comentário de teste."
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "data": "30/11/2026 02:26",
+        "tipo": "Comentário",
+        "titulo": "Comentário",
+        "descricao": "Comentário teste",
+        "autor": "Nome novo 1 (Org 1)"
+      }
+order: 1000

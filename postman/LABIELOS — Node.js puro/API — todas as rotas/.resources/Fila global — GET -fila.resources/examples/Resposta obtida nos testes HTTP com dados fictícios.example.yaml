@@ -1,0 +1,47 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/fila"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Cookie
+      value: labielos_session={{session_fabricante}}
+      description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "protocolo": "#0001",
+          "solicitacao": "Prótese de teste",
+          "requerente": "Org 1",
+          "atribuido": null,
+          "prioridade": "Alta",
+          "status": "Aberta",
+          "categoria": "Prótese",
+          "abertura": "30/11/2026",
+          "prazo": "A definir",
+          "material": "A definir",
+          "descricao": "Peça para validar a API.",
+          "arquivo3d": {
+            "nome": "teste.stl",
+            "tamanho": "26 B",
+            "formato": "STL",
+            "url": "/api/solicitacoes/%230001/arquivo3d"
+          },
+          "ultima_atualizacao": "30/11/2026 02:26",
+          "producao": null,
+          "concluida_em": null,
+          "retirada": null,
+          "ajuste": null
+        }
+      ]
+order: 1000

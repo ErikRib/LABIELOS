@@ -780,3 +780,8 @@
         font-size: 0.75rem;
     }
 }
+/* Anexo dentro de um evento do histórico */
+.anexo-historico {
+    margin: 10px 0;
+    padding: 12px;
+}

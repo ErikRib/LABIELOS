@@ -1,0 +1,7 @@
+{
+  "verificado": true,
+  "arquivos": 78,
+  "alterados": 0,
+  "escopo": "index.html, html/, js/, css/, content/, backend/.env e backend/uploads/",
+  "metodo": "Comparação SHA-256 com inventário anterior à remoção"
+}

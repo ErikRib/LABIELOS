@@ -1,0 +1,762 @@
+{
+  "GET /api/health": {
+    "status": "ok"
+  },
+  "POST /api/auth/email/verify/start": {
+    "enviado": false,
+    "codigo": "831833"
+  },
+  "POST /api/auth/email/verify/confirm": {
+    "message": "E-mail confirmado."
+  },
+  "POST /api/auth/register": {
+    "message": "Organização criada com sucesso.",
+    "acesso_liberado": true
+  },
+  "POST /api/auth/login": {
+    "message": "Login realizado com sucesso."
+  },
+  "GET /api/me": {
+    "user": {
+      "id": "6b0d08e959fbd347a21b30e9",
+      "nome": "Pessoa",
+      "sobrenome": "1",
+      "email": "pessoa1@example.test",
+      "telefone": "",
+      "organizacao": "Org 1"
+    },
+    "memberships": [
+      {
+        "membership_id": "6b0d08e959fbd347a21b30eb",
+        "org_id": "6b0d08e959fbd347a21b30ea",
+        "organization": "Org 1",
+        "organization_type": "organizacao",
+        "organization_status": "active",
+        "role": "admin",
+        "membership_status": "active",
+        "job_title": "Coordenador"
+      }
+    ]
+  },
+  "PATCH /api/me": {
+    "message": "Perfil atualizado."
+  },
+  "PATCH /api/me/memberships/:membership_id/cargo": {
+    "message": "Cargo atualizado."
+  },
+  "POST /api/me/photo": {
+    "message": "Foto atualizada."
+  },
+  "GET /api/me/photo": "[conteúdo binário ou arquivo]",
+  "GET /api/organizations": {
+    "items": [
+      {
+        "id": "6b0d08e959fbd347a21b30ed",
+        "nome": "Org 2"
+      }
+    ]
+  },
+  "GET /api/organizations/:org_id": {
+    "id": "6b0d08e959fbd347a21b30ed",
+    "nome": "Org 2",
+    "tipo": "fabricante",
+    "status": "active",
+    "cnpj": "00000000000002",
+    "email_institucional": "pessoa2@example.test",
+    "telefone_institucional": "11999999999",
+    "enderecos": [
+      {
+        "id": "98d5855b-72ff-43dc-a014-e52936a6e055",
+        "nome": "Sede",
+        "cep": "09580000",
+        "logradouro": "Rua Um",
+        "numero": "1",
+        "complemento": "",
+        "bairro": "Centro",
+        "cidade": "São Caetano",
+        "uf": "SP"
+      }
+    ]
+  },
+  "PATCH /api/organizations/:org_id": {
+    "id": "6b0d08e959fbd347a21b30ed",
+    "nome": "Fabricante renomeado",
+    "tipo": "fabricante",
+    "status": "active",
+    "cnpj": "00000000000002",
+    "email_institucional": "pessoa2@example.test",
+    "telefone_institucional": "11999999999",
+    "enderecos": [
+      {
+        "id": "98d5855b-72ff-43dc-a014-e52936a6e055",
+        "nome": "Sede",
+        "cep": "09580000",
+        "logradouro": "Rua Um",
+        "numero": "1",
+        "complemento": "",
+        "bairro": "Centro",
+        "cidade": "São Caetano",
+        "uf": "SP"
+      }
+    ]
+  },
+  "GET /api/organizacao/enderecos": [
+    {
+      "id": "98d5855b-72ff-43dc-a014-e52936a6e055",
+      "nome": "Sede",
+      "cep": "09580000",
+      "logradouro": "Rua Um",
+      "numero": "1",
+      "complemento": "",
+      "bairro": "Centro",
+      "cidade": "São Caetano",
+      "uf": "SP"
+    }
+  ],
+  "GET /api/organizations/:org_id/requests": [
+    {
+      "membership_id": "6b0d08ea59fbd347a21b30f0",
+      "user_id": "6b0d08ea59fbd347a21b30ef",
+      "nome": "Pessoa",
+      "sobrenome": "3",
+      "email": "pessoa3@example.test",
+      "job_title": "",
+      "role": "member",
+      "justification": "Participar do projeto",
+      "created_at": "2026-11-30T05:26:02.032"
+    }
+  ],
+  "POST /api/organizations/:org_id/requests/:membership_id": {
+    "message": "Pedido aprovado."
+  },
+  "GET /api/organizations/:org_id/members": [
+    {
+      "membership_id": "6b0d08e959fbd347a21b30ee",
+      "user_id": "6b0d08e959fbd347a21b30ec",
+      "nome": "Pessoa",
+      "sobrenome": "2",
+      "email": "pessoa2@example.test",
+      "job_title": "Coordenador",
+      "role": "admin",
+      "membership_status": "active",
+      "joined_at": "2026-11-30T05:26:01.946"
+    },
+    {
+      "membership_id": "6b0d08ea59fbd347a21b30f0",
+      "user_id": "6b0d08ea59fbd347a21b30ef",
+      "nome": "Pessoa",
+      "sobrenome": "3",
+      "email": "pessoa3@example.test",
+      "job_title": "",
+      "role": "member",
+      "membership_status": "active",
+      "joined_at": "2026-11-30T05:26:02.098"
+    }
+  ],
+  "PATCH /api/organizations/:org_id/members/:membership_id": {
+    "membership_id": "6b0d08ea59fbd347a21b30f0",
+    "user_id": "6b0d08ea59fbd347a21b30ef",
+    "nome": "Pessoa",
+    "sobrenome": "3",
+    "email": "pessoa3@example.test",
+    "job_title": "",
+    "role": "admin",
+    "membership_status": "active",
+    "joined_at": "2026-11-30T05:26:02.098"
+  },
+  "DELETE /api/organizations/:org_id/members/:membership_id": null,
+  "POST /api/materiais": {
+    "id": "6b0d08ea59fbd347a21b30f1",
+    "material": "PLA",
+    "tipo": "Filamento",
+    "cor": "",
+    "quantidade": 5,
+    "unidade": "kg",
+    "estoque_minimo": 1,
+    "observacoes": "",
+    "situacao": "Disponível",
+    "parceiro": "Fabricante renomeado",
+    "cidade": "São Caetano - SP",
+    "atualizado_em": "2026-11-30T05:26:02.138Z"
+  },
+  "PATCH /api/materiais/:id": {
+    "id": "6b0d08ea59fbd347a21b30f1",
+    "material": "PLA",
+    "tipo": "Filamento",
+    "cor": "Branco",
+    "quantidade": 5,
+    "unidade": "kg",
+    "estoque_minimo": 1,
+    "observacoes": "",
+    "situacao": "Disponível",
+    "parceiro": "Fabricante renomeado",
+    "cidade": "São Caetano - SP",
+    "atualizado_em": "2026-11-30T05:26:02.140Z"
+  },
+  "GET /api/materiais": [
+    {
+      "id": "6b0d08ea59fbd347a21b30f1",
+      "material": "PLA",
+      "tipo": "Filamento",
+      "cor": "Branco",
+      "quantidade": 5,
+      "unidade": "kg",
+      "estoque_minimo": 1,
+      "observacoes": "",
+      "situacao": "Disponível",
+      "parceiro": "Fabricante renomeado",
+      "cidade": "São Caetano - SP",
+      "atualizado_em": "2026-11-30T05:26:02.140Z"
+    }
+  ],
+  "POST /api/impressoras": {
+    "id": "6b0d08ea59fbd347a21b30f2",
+    "nome": "Impressora 1",
+    "modelo": "",
+    "tecnologia": "FDM",
+    "largura_mm": null,
+    "profundidade_mm": null,
+    "altura_mm": null,
+    "materiais": "",
+    "status": "Disponível",
+    "observacoes": "",
+    "atualizado_em": "2026-11-30T05:26:02.143Z"
+  },
+  "PATCH /api/impressoras/:id": {
+    "id": "6b0d08ea59fbd347a21b30f2",
+    "nome": "Impressora 1",
+    "modelo": "",
+    "tecnologia": "FDM",
+    "largura_mm": 200,
+    "profundidade_mm": null,
+    "altura_mm": null,
+    "materiais": "",
+    "status": "Disponível",
+    "observacoes": "",
+    "atualizado_em": "2026-11-30T05:26:02.145Z"
+  },
+  "GET /api/impressoras": [
+    {
+      "id": "6b0d08ea59fbd347a21b30f2",
+      "nome": "Impressora 1",
+      "modelo": "",
+      "tecnologia": "FDM",
+      "largura_mm": 200,
+      "profundidade_mm": null,
+      "altura_mm": null,
+      "materiais": "",
+      "status": "Disponível",
+      "observacoes": "",
+      "atualizado_em": "2026-11-30T05:26:02.145Z"
+    }
+  ],
+  "GET /api/parceiros": [
+    {
+      "id": "6b0d08e959fbd347a21b30ed",
+      "nome": "Fabricante renomeado",
+      "cidade": "São Caetano - SP",
+      "status": "Disponível",
+      "impressoras": 1,
+      "impressoras_livres": 1,
+      "tecnologias": "FDM",
+      "materiais": "PLA",
+      "emProducao": 0,
+      "concluidas": 0,
+      "concluidas_com_voce": 0,
+      "lista_impressoras": [
+        {
+          "nome": "Impressora 1",
+          "modelo": "",
+          "tecnologia": "FDM",
+          "volume": "",
+          "materiais": "",
+          "status": "Disponível"
+        }
+      ],
+      "materiais_doacao": [
+        {
+          "material": "PLA",
+          "tipo": "Filamento",
+          "cor": "Branco",
+          "quantidade": 5,
+          "unidade": "kg",
+          "situacao": "Disponível"
+        }
+      ],
+      "enderecos": [
+        {
+          "nome": "Sede",
+          "cidade": "São Caetano/SP",
+          "endereco": "Rua Um, 1 · Centro, São Caetano/SP · CEP 09580000"
+        }
+      ],
+      "contato": {
+        "email": "pessoa2@example.test",
+        "telefone": "11999999999"
+      }
+    }
+  ],
+  "POST /api/solicitacoes": {
+    "protocolo": "#0001",
+    "solicitacao": "Prótese de teste",
+    "requerente": "Org 1",
+    "atribuido": null,
+    "prioridade": "Alta",
+    "status": "Aberta",
+    "categoria": "Prótese",
+    "abertura": "30/11/2026",
+    "prazo": "A definir",
+    "material": "A definir",
+    "descricao": "Peça para validar a API.",
+    "arquivo3d": {
+      "nome": "teste.stl",
+      "tamanho": "26 B",
+      "formato": "STL",
+      "url": "/api/solicitacoes/%230001/arquivo3d"
+    },
+    "ultima_atualizacao": "30/11/2026 02:26",
+    "producao": null,
+    "concluida_em": null,
+    "retirada": null,
+    "ajuste": null
+  },
+  "GET /api/solicitacoes": [
+    {
+      "protocolo": "#0001",
+      "solicitacao": "Prótese de teste",
+      "requerente": "Org 1",
+      "atribuido": null,
+      "prioridade": "Alta",
+      "status": "Aberta",
+      "categoria": "Prótese",
+      "abertura": "30/11/2026",
+      "prazo": "A definir",
+      "material": "A definir",
+      "descricao": "Peça para validar a API.",
+      "arquivo3d": {
+        "nome": "teste.stl",
+        "tamanho": "26 B",
+        "formato": "STL",
+        "url": "/api/solicitacoes/%230001/arquivo3d"
+      },
+      "ultima_atualizacao": "30/11/2026 02:26",
+      "producao": null,
+      "concluida_em": null,
+      "retirada": null,
+      "ajuste": null
+    }
+  ],
+  "GET /api/fila": [
+    {
+      "protocolo": "#0001",
+      "solicitacao": "Prótese de teste",
+      "requerente": "Org 1",
+      "atribuido": null,
+      "prioridade": "Alta",
+      "status": "Aberta",
+      "categoria": "Prótese",
+      "abertura": "30/11/2026",
+      "prazo": "A definir",
+      "material": "A definir",
+      "descricao": "Peça para validar a API.",
+      "arquivo3d": {
+        "nome": "teste.stl",
+        "tamanho": "26 B",
+        "formato": "STL",
+        "url": "/api/solicitacoes/%230001/arquivo3d"
+      },
+      "ultima_atualizacao": "30/11/2026 02:26",
+      "producao": null,
+      "concluida_em": null,
+      "retirada": null,
+      "ajuste": null
+    }
+  ],
+  "GET /api/solicitacoes/:protocolo": {
+    "protocolo": "#0001",
+    "solicitacao": "Prótese de teste",
+    "requerente": "Org 1",
+    "atribuido": null,
+    "prioridade": "Alta",
+    "status": "Aberta",
+    "categoria": "Prótese",
+    "abertura": "30/11/2026",
+    "prazo": "A definir",
+    "material": "A definir",
+    "descricao": "Peça para validar a API.",
+    "arquivo3d": {
+      "nome": "teste.stl",
+      "tamanho": "26 B",
+      "formato": "STL",
+      "url": "/api/solicitacoes/%230001/arquivo3d"
+    },
+    "ultima_atualizacao": "30/11/2026 02:26",
+    "producao": null,
+    "concluida_em": null,
+    "retirada": null,
+    "ajuste": null
+  },
+  "PATCH /api/solicitacoes/:protocolo": {
+    "protocolo": "#0001",
+    "solicitacao": "Prótese de teste",
+    "requerente": "Org 1",
+    "atribuido": null,
+    "prioridade": "Alta",
+    "status": "Aberta",
+    "categoria": "Prótese",
+    "abertura": "30/11/2026",
+    "prazo": "A definir",
+    "material": "A definir",
+    "descricao": "Descrição atualizada",
+    "arquivo3d": {
+      "nome": "teste.stl",
+      "tamanho": "26 B",
+      "formato": "STL",
+      "url": "/api/solicitacoes/%230001/arquivo3d"
+    },
+    "ultima_atualizacao": "30/11/2026 02:26",
+    "producao": null,
+    "concluida_em": null,
+    "retirada": null,
+    "ajuste": null
+  },
+  "GET /api/solicitacoes/:protocolo/arquivo3d": "[conteúdo binário ou arquivo]",
+  "POST /api/solicitacoes/:protocolo/historico": {
+    "data": "30/11/2026 02:26",
+    "tipo": "Comentário",
+    "titulo": "Comentário",
+    "descricao": "Comentário teste",
+    "autor": "Nome novo 1 (Org 1)"
+  },
+  "GET /api/solicitacoes/:protocolo/historico": [
+    {
+      "data": "30/11/2026 02:26",
+      "tipo": "Criação",
+      "titulo": "Solicitação criada",
+      "descricao": "Solicitação registrada por Org 1 e enviada para a fila de novas solicitações.",
+      "autor": "Nome novo 1 (Org 1)"
+    },
+    {
+      "data": "30/11/2026 02:26",
+      "tipo": "Edição",
+      "titulo": "Solicitação editada",
+      "descricao": "Os dados da solicitação foram atualizados.",
+      "autor": "Nome novo 1 (Org 1)"
+    },
+    {
+      "data": "30/11/2026 02:26",
+      "tipo": "Comentário",
+      "titulo": "Comentário",
+      "descricao": "Comentário teste",
+      "autor": "Nome novo 1 (Org 1)"
+    },
+    {
+      "data": "30/11/2026 02:26",
+      "tipo": "Anexo",
+      "titulo": "Anexo adicionado",
+      "descricao": "Anexo (anexo: teste.txt)",
+      "autor": "Pessoa 2 (Fabricante renomeado)"
+    }
+  ],
+  "POST /api/solicitacoes/:protocolo/aceitar": {
+    "protocolo": "#0001",
+    "solicitacao": "Prótese de teste",
+    "requerente": "Org 1",
+    "atribuido": "Fabricante renomeado",
+    "prioridade": "Alta",
+    "status": "Em análise",
+    "categoria": "Prótese",
+    "abertura": "30/11/2026",
+    "prazo": "A definir",
+    "material": "A definir",
+    "descricao": "Descrição atualizada",
+    "arquivo3d": {
+      "nome": "teste.stl",
+      "tamanho": "26 B",
+      "formato": "STL",
+      "url": "/api/solicitacoes/%230001/arquivo3d"
+    },
+    "ultima_atualizacao": "30/11/2026 02:26",
+    "producao": null,
+    "concluida_em": null,
+    "retirada": null,
+    "ajuste": null
+  },
+  "POST /api/solicitacoes/:protocolo/devolver": {
+    "protocolo": "#0001",
+    "solicitacao": "Prótese de teste",
+    "requerente": "Org 1",
+    "atribuido": null,
+    "prioridade": "Alta",
+    "status": "Aberta",
+    "categoria": "Prótese",
+    "abertura": "30/11/2026",
+    "prazo": "A definir",
+    "material": "A definir",
+    "descricao": "Descrição atualizada",
+    "arquivo3d": {
+      "nome": "teste.stl",
+      "tamanho": "26 B",
+      "formato": "STL",
+      "url": "/api/solicitacoes/%230001/arquivo3d"
+    },
+    "ultima_atualizacao": "30/11/2026 02:26",
+    "producao": null,
+    "concluida_em": null,
+    "retirada": null,
+    "ajuste": null
+  },
+  "POST /api/solicitacoes/:protocolo/iniciar-producao": {
+    "protocolo": "#0001",
+    "solicitacao": "Prótese de teste",
+    "requerente": "Org 1",
+    "atribuido": "Fabricante renomeado",
+    "prioridade": "Alta",
+    "status": "Aguardando material",
+    "categoria": "Prótese",
+    "abertura": "30/11/2026",
+    "prazo": "A definir",
+    "material": "A definir",
+    "descricao": "Descrição atualizada",
+    "arquivo3d": {
+      "nome": "teste.stl",
+      "tamanho": "26 B",
+      "formato": "STL",
+      "url": "/api/solicitacoes/%230001/arquivo3d"
+    },
+    "ultima_atualizacao": "30/11/2026 02:26",
+    "producao": {
+      "impressora": {
+        "id": "6b0d08ea59fbd347a21b30f2",
+        "nome": "Impressora 1",
+        "modelo": "",
+        "tecnologia": "FDM"
+      },
+      "material": {
+        "origem": "solicitante",
+        "nome": "PLA branco",
+        "especificacao": "PLA branco",
+        "entrega": {
+          "local": "Sede",
+          "endereco": "Rua Um, 1 · Centro, São Caetano/SP · CEP 09580000"
+        },
+        "recebido_em": null
+      }
+    },
+    "concluida_em": null,
+    "retirada": null,
+    "ajuste": null
+  },
+  "POST /api/solicitacoes/:protocolo/material-recebido": {
+    "protocolo": "#0001",
+    "solicitacao": "Prótese de teste",
+    "requerente": "Org 1",
+    "atribuido": "Fabricante renomeado",
+    "prioridade": "Alta",
+    "status": "Em produção",
+    "categoria": "Prótese",
+    "abertura": "30/11/2026",
+    "prazo": "A definir",
+    "material": "A definir",
+    "descricao": "Descrição atualizada",
+    "arquivo3d": {
+      "nome": "teste.stl",
+      "tamanho": "26 B",
+      "formato": "STL",
+      "url": "/api/solicitacoes/%230001/arquivo3d"
+    },
+    "ultima_atualizacao": "30/11/2026 02:26",
+    "producao": {
+      "impressora": {
+        "id": "6b0d08ea59fbd347a21b30f2",
+        "nome": "Impressora 1",
+        "modelo": "",
+        "tecnologia": "FDM"
+      },
+      "material": {
+        "origem": "solicitante",
+        "nome": "PLA branco",
+        "especificacao": "PLA branco",
+        "entrega": {
+          "local": "Sede",
+          "endereco": "Rua Um, 1 · Centro, São Caetano/SP · CEP 09580000"
+        },
+        "recebido_em": "30/11/2026 02:26"
+      }
+    },
+    "concluida_em": null,
+    "retirada": null,
+    "ajuste": null
+  },
+  "POST /api/solicitacoes/:protocolo/concluir-producao": {
+    "protocolo": "#0001",
+    "solicitacao": "Prótese de teste",
+    "requerente": "Org 1",
+    "atribuido": "Fabricante renomeado",
+    "prioridade": "Alta",
+    "status": "Pronta para retirada",
+    "categoria": "Prótese",
+    "abertura": "30/11/2026",
+    "prazo": "A definir",
+    "material": "A definir",
+    "descricao": "Descrição atualizada",
+    "arquivo3d": {
+      "nome": "teste.stl",
+      "tamanho": "26 B",
+      "formato": "STL",
+      "url": "/api/solicitacoes/%230001/arquivo3d"
+    },
+    "ultima_atualizacao": "30/11/2026 02:26",
+    "producao": {
+      "impressora": {
+        "id": "6b0d08ea59fbd347a21b30f2",
+        "nome": "Impressora 1",
+        "modelo": "",
+        "tecnologia": "FDM"
+      },
+      "material": {
+        "origem": "solicitante",
+        "nome": "PLA branco",
+        "especificacao": "PLA branco",
+        "entrega": {
+          "local": "Sede",
+          "endereco": "Rua Um, 1 · Centro, São Caetano/SP · CEP 09580000"
+        },
+        "recebido_em": "30/11/2026 02:26"
+      }
+    },
+    "concluida_em": null,
+    "retirada": {
+      "local": "Sede",
+      "endereco": "Rua Um, 1 · Centro, São Caetano/SP · CEP 09580000",
+      "instrucoes": "Retirar na recepção",
+      "parceiro": "Fabricante renomeado",
+      "telefone": "11999999999",
+      "data": "30/11/2026 02:26"
+    },
+    "ajuste": null
+  },
+  "POST /api/solicitacoes/:protocolo/reprovar": {
+    "protocolo": "#0001",
+    "solicitacao": "Prótese de teste",
+    "requerente": "Org 1",
+    "atribuido": "Fabricante renomeado",
+    "prioridade": "Alta",
+    "status": "Em produção",
+    "categoria": "Prótese",
+    "abertura": "30/11/2026",
+    "prazo": "A definir",
+    "material": "A definir",
+    "descricao": "Descrição atualizada",
+    "arquivo3d": {
+      "nome": "teste.stl",
+      "tamanho": "26 B",
+      "formato": "STL",
+      "url": "/api/solicitacoes/%230001/arquivo3d"
+    },
+    "ultima_atualizacao": "30/11/2026 02:26",
+    "producao": {
+      "impressora": {
+        "id": "6b0d08ea59fbd347a21b30f2",
+        "nome": "Impressora 1",
+        "modelo": "",
+        "tecnologia": "FDM"
+      },
+      "material": {
+        "origem": "solicitante",
+        "nome": "PLA branco",
+        "especificacao": "PLA branco",
+        "entrega": {
+          "local": "Sede",
+          "endereco": "Rua Um, 1 · Centro, São Caetano/SP · CEP 09580000"
+        },
+        "recebido_em": "30/11/2026 02:26"
+      }
+    },
+    "concluida_em": null,
+    "retirada": null,
+    "ajuste": {
+      "motivo": "Ajustar as medidas da peça recebida.",
+      "data": "30/11/2026 02:26",
+      "autor": "Nome novo 1 (Org 1)"
+    }
+  },
+  "POST /api/solicitacoes/:protocolo/aprovar": {
+    "protocolo": "#0001",
+    "solicitacao": "Prótese de teste",
+    "requerente": "Org 1",
+    "atribuido": "Fabricante renomeado",
+    "prioridade": "Alta",
+    "status": "Concluída",
+    "categoria": "Prótese",
+    "abertura": "30/11/2026",
+    "prazo": "A definir",
+    "material": "A definir",
+    "descricao": "Descrição atualizada",
+    "arquivo3d": {
+      "nome": "teste.stl",
+      "tamanho": "26 B",
+      "formato": "STL",
+      "url": "/api/solicitacoes/%230001/arquivo3d"
+    },
+    "ultima_atualizacao": "30/11/2026 02:26",
+    "producao": {
+      "impressora": {
+        "id": "6b0d08ea59fbd347a21b30f2",
+        "nome": "Impressora 1",
+        "modelo": "",
+        "tecnologia": "FDM"
+      },
+      "material": {
+        "origem": "solicitante",
+        "nome": "PLA branco",
+        "especificacao": "PLA branco",
+        "entrega": {
+          "local": "Sede",
+          "endereco": "Rua Um, 1 · Centro, São Caetano/SP · CEP 09580000"
+        },
+        "recebido_em": "30/11/2026 02:26"
+      }
+    },
+    "concluida_em": "30/11/2026 02:26",
+    "retirada": {
+      "local": "Sede",
+      "endereco": "Rua Um, 1 · Centro, São Caetano/SP · CEP 09580000",
+      "instrucoes": "",
+      "parceiro": "Fabricante renomeado",
+      "telefone": "11999999999",
+      "data": "30/11/2026 02:26"
+    },
+    "ajuste": null
+  },
+  "DELETE /api/materiais/:id": null,
+  "DELETE /api/impressoras/:id": null,
+  "POST /api/contato": {
+    "message": "Mensagem enviada! Responderemos no seu e-mail em breve."
+  },
+  "POST /api/me/email/start": {
+    "message": "Código de confirmação disponível no console do servidor em modo demonstração."
+  },
+  "POST /api/me/email/confirm": {
+    "message": "E-mail atualizado. Faça login novamente."
+  },
+  "POST /api/me/password": {
+    "message": "Senha atualizada. Faça login novamente."
+  },
+  "POST /api/auth/password/forgot": {
+    "enviado": false,
+    "codigo": "466360"
+  },
+  "POST /api/auth/password/verify": {
+    "message": "Código verificado."
+  },
+  "POST /api/auth/password/reset": {
+    "message": "Senha redefinida com sucesso."
+  },
+  "DELETE /api/organizations/:org_id": null,
+  "DELETE /api/me": null,
+  "POST /api/auth/logout": {
+    "message": "Sessão encerrada."
+  },
+  "GET /api/solicitacoes/:protocolo/historico/:indice/anexo": "[conteúdo binário ou arquivo]"
+}

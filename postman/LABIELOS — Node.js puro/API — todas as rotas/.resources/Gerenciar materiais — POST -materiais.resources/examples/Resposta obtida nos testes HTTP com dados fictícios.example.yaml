@@ -1,0 +1,49 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/materiais"
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Cookie
+      value: labielos_session={{session_fabricante}}
+      description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "material": "PLA",
+        "tipo": "Filamento",
+        "cor": "Branco",
+        "quantidade": 5,
+        "unidade": "kg",
+        "estoque_minimo": 1,
+        "observacoes": "Material de teste"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "id": "6b0d08ea59fbd347a21b30f1",
+        "material": "PLA",
+        "tipo": "Filamento",
+        "cor": "",
+        "quantidade": 5,
+        "unidade": "kg",
+        "estoque_minimo": 1,
+        "observacoes": "",
+        "situacao": "Disponível",
+        "parceiro": "Fabricante renomeado",
+        "cidade": "São Caetano - SP",
+        "atualizado_em": "2026-11-30T05:26:02.138Z"
+      }
+order: 1000

@@ -1,0 +1,49 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/auth/register"
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "nome": "Usuário",
+        "sobrenome": "Teste",
+        "email": "{{email}}",
+        "senha": "{{senha}}",
+        "tipo": "organizacao",
+        "vinculo": "nova",
+        "termos": true,
+        "verificacao_codigo": "{{codigo_cadastro}}",
+        "nome_organizacao": "Organização Postman",
+        "cnpj": "{{cnpj}}",
+        "email_institucional": "{{email}}",
+        "telefone_institucional": "11999999999",
+        "cargo": "Coordenador",
+        "endereco": {
+          "cep": "09580000",
+          "logradouro": "Rua de teste",
+          "numero": "10",
+          "complemento": "",
+          "bairro": "Centro",
+          "cidade": "São Caetano do Sul",
+          "uf": "SP"
+        }
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "message": "Organização criada com sucesso.",
+        "acesso_liberado": true
+      }
+order: 1000

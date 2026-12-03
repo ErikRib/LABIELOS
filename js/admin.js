@@ -3,11 +3,10 @@
 
    Quem acessa: usuários com vínculo role="admin" e
    membership_status="active" em pelo menos uma organização ativa (vem de
-   GET /api/me → memberships). O back-end DEVE validar isso de novo em
-   cada rota abaixo — esconder a tela aqui é só conveniência.
+   GET /api/me → memberships). O back-end confere as permissões em cada rota; a ocultação da tela
+   não substitui o controle de acesso do servidor.
 
-   Rotas usadas (contrato em docs/backend.md, seção "Administração de
-   organizações"):
+   Rotas usadas (contrato em docs/integracao-backend.md):
      GET    /api/organizations/{org_id}/requests
      POST   /api/organizations/{org_id}/requests/{membership_id}   {"approve": true|false}
      GET    /api/organizations/{org_id}/members
@@ -58,10 +57,7 @@ async function iniciarAdmin() {
   let dados;
   try {
     dados = await api('/api/me');
-  } catch (erro) {
-    // Só manda pro login se for mesmo falta de sessão (401) — ver o
-    // mesmo ajuste em js/perfil.js e js/prototipo.js.
-    if (erro.status !== 401) { console.error('Falha ao carregar os dados do usuário:', erro); throw erro; }
+  } catch {
     location.href = '/html/login.html';
     return;
   }
@@ -131,10 +127,8 @@ function renderContadores() {
 
 function renderPedidos() {
   const tbody = $a('#tabelaPedidos tbody');
-  renderComPaginacao({
-    chave: 'tabelaPedidos', tbody, itens: adminPedidos,
-    vazio: '<tr><td colspan="6" class="estado-vazio">Nenhum pedido de ingresso pendente.</td></tr>',
-    renderLinhas: lista => lista.map(p => `
+  tbody.innerHTML = adminPedidos.length
+    ? adminPedidos.map(p => `
       <tr>
         <td><strong>${esc(nomeCompleto(p))}</strong></td>
         <td>${esc(p.email)}</td>
@@ -147,12 +141,11 @@ function renderPedidos() {
             <button type="button" class="btn btn-acao-tabela btn-perigo" data-decidir="${esc(p.membership_id)}" data-aprovar="false">Recusar</button>
           </div>
         </td>
-      </tr>`).join(''),
-  });
+      </tr>`).join('')
+    : '<tr><td colspan="6" class="estado-vazio">Nenhum pedido de ingresso pendente.</td></tr>';
 
   tbody.querySelectorAll('[data-decidir]').forEach(b =>
     b.addEventListener('click', () => decidirPedido(b.dataset.decidir, b.dataset.aprovar === 'true', b)));
-  if (!tbody.dataset.pagOuvinte) { tbody.dataset.pagOuvinte = '1'; tbody.addEventListener('paginacao-mudou', renderPedidos); }
 }
 
 function renderMembros() {
@@ -162,10 +155,8 @@ function renderMembros() {
     .filter(m => m.membership_status === 'active')
     .filter(m => !busca || [nomeCompleto(m), m.email, m.job_title].join(' ').toLowerCase().includes(busca));
 
-  renderComPaginacao({
-    chave: 'tabelaMembros', tbody, itens: lista,
-    vazio: `<tr><td colspan="6" class="estado-vazio">${busca ? 'Nenhum membro encontrado.' : 'Nenhum membro ativo.'}</td></tr>`,
-    renderLinhas: pagina => pagina.map(m => {
+  tbody.innerHTML = lista.length
+    ? lista.map(m => {
       const euMesmo = String(m.user_id) === String(adminUsuario.id);
       const admin = m.role === 'admin';
       return `
@@ -183,12 +174,11 @@ function renderMembros() {
           </div>
         </td>
       </tr>`;
-    }).join(''),
-  });
+    }).join('')
+    : `<tr><td colspan="6" class="estado-vazio">${busca ? 'Nenhum membro encontrado.' : 'Nenhum membro ativo.'}</td></tr>`;
 
   tbody.querySelectorAll('[data-papel]').forEach(b => b.addEventListener('click', () => alterarPapel(b.dataset.papel, b.dataset.novoPapel, b)));
   tbody.querySelectorAll('[data-remover]').forEach(b => b.addEventListener('click', () => removerMembro(b.dataset.remover, b)));
-  if (!tbody.dataset.pagOuvinte) { tbody.dataset.pagOuvinte = '1'; tbody.addEventListener('paginacao-mudou', renderMembros); }
 }
 
 
