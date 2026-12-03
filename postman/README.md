@@ -2,7 +2,7 @@
 
 ## Finalidade e formatos
 
-Postman é um cliente HTTP utilizado para enviar requisições ao servidor e inspecionar status, cabeçalhos, cookies e dados. A coleção contém **59 requisições**, correspondentes às **53 rotas** e a variantes de perfil ou envio de arquivo.
+Postman é um cliente HTTP utilizado para enviar requisições ao servidor e inspecionar status, cabeçalhos, cookies e dados. A coleção contém **60 requisições**, correspondentes às **54 rotas** e a variantes de perfil ou envio de arquivo.
 
 A representação atualmente disponível nesta pasta utiliza arquivos nativos `*.request.yaml`, um arquivo `*.environment.yaml` e metadados de workspace. Essa estrutura conserva as requisições organizadas nas pastas da coleção. Os arquivos de ambiente podem conter valores locais e devem ser tratados como configuração sensível, sem publicação de senhas, códigos ou sessões.
 

@@ -9,7 +9,7 @@ Implementamos a API HTTP do LABIELOS em JavaScript com Node.js puro. O back-end 
 | `servidor.js` | Conexão inicial, escuta HTTP e encerramento |
 | `configuracao.js` | Ambiente, arquivos de configuração e caminhos |
 | `banco.js` | MongoClient e referências às coleções |
-| `rotas/indice.js` | 53 combinações de método/caminho e seus controladores |
+| `rotas/indice.js` | 54 combinações de método/caminho e seus controladores |
 | `controladores/autenticacao.js` | Cadastro, login, perfil, foto, cargo e credenciais |
 | `controladores/organizacoes.js` | Organizações, membros, pedidos de ingresso e endereços |
 | `controladores/recursos.js` | Materiais, impressoras, parceiros e contato |

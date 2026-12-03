@@ -33,7 +33,7 @@ Datas de solicitações e eventos são textos brasileiros; cadastro, vínculos e
 
 ## Contrato HTTP e validação
 
-As 53 rotas estão em [integracao-backend.md](./integracao-backend.md), incluindo métodos, parâmetros, formatos e respostas. Os [exemplos da API](./exemplos-api.json) utilizam dados fictícios. A integração com Postman possui 59 requisições, descritas em [postman/README.md](../postman/README.md).
+As 54 rotas estão em [integracao-backend.md](./integracao-backend.md), incluindo métodos, parâmetros, formatos e respostas. Os [exemplos da API](./exemplos-api.json) utilizam dados fictícios. A integração com Postman possui 60 requisições, descritas em [postman/README.md](../postman/README.md).
 
 `npm test` executa testes locais com um banco simulado. O teste de correspondência do contrato depende das exportações JSON do Postman, atualmente ausentes na distribuição em YAML; essa pendência é distinta dos testes HTTP. `npm run db:check` realiza ping e contagens; `npm run test:smoke` verifica inicialização e consultas. `npm run test:atlas` cria e remove bancos temporários e exige planejamento de acesso ao Atlas.
 
