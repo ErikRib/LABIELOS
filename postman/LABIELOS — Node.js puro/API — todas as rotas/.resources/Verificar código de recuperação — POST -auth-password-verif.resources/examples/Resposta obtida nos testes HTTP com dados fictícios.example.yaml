@@ -1,0 +1,28 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/auth/password/verify"
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "{{email}}",
+        "codigo": "{{codigo_recuperacao}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "message": "Código verificado."
+      }
+order: 1000

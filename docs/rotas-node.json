@@ -1,0 +1,326 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/health",
+    "status": 200,
+    "access": "public"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "access": "public"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "status": 201,
+    "access": "public"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "status": 200,
+    "access": "public"
+  },
+  {
+    "method": "GET",
+    "path": "/api/me",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/me",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/me",
+    "status": 204,
+    "access": "session"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/me/memberships/:membership_id/cargo",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "POST",
+    "path": "/api/me/photo",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "GET",
+    "path": "/api/me/photo",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "POST",
+    "path": "/api/me/email/start",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "POST",
+    "path": "/api/me/email/confirm",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "POST",
+    "path": "/api/me/password",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/email/verify/start",
+    "status": 200,
+    "access": "public"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/email/verify/confirm",
+    "status": 200,
+    "access": "public"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/password/forgot",
+    "status": 200,
+    "access": "public"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/password/verify",
+    "status": 200,
+    "access": "public"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/password/reset",
+    "status": 200,
+    "access": "public"
+  },
+  {
+    "method": "GET",
+    "path": "/api/organizations",
+    "status": 200,
+    "access": "public"
+  },
+  {
+    "method": "GET",
+    "path": "/api/organizations/:org_id",
+    "status": 200,
+    "access": "admin"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/organizations/:org_id",
+    "status": 200,
+    "access": "admin"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/organizations/:org_id",
+    "status": 204,
+    "access": "admin"
+  },
+  {
+    "method": "GET",
+    "path": "/api/organizations/:org_id/requests",
+    "status": 200,
+    "access": "admin"
+  },
+  {
+    "method": "POST",
+    "path": "/api/organizations/:org_id/requests/:membership_id",
+    "status": 200,
+    "access": "admin"
+  },
+  {
+    "method": "GET",
+    "path": "/api/organizations/:org_id/members",
+    "status": 200,
+    "access": "admin"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/organizations/:org_id/members/:membership_id",
+    "status": 200,
+    "access": "admin"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/organizations/:org_id/members/:membership_id",
+    "status": 204,
+    "access": "admin"
+  },
+  {
+    "method": "GET",
+    "path": "/api/organizacao/enderecos",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "GET",
+    "path": "/api/materiais",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "POST",
+    "path": "/api/materiais",
+    "status": 201,
+    "access": "fabricante"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/materiais/:id",
+    "status": 200,
+    "access": "fabricante"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/materiais/:id",
+    "status": 204,
+    "access": "fabricante"
+  },
+  {
+    "method": "GET",
+    "path": "/api/impressoras",
+    "status": 200,
+    "access": "fabricante"
+  },
+  {
+    "method": "POST",
+    "path": "/api/impressoras",
+    "status": 201,
+    "access": "fabricante"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/impressoras/:id",
+    "status": 200,
+    "access": "fabricante"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/impressoras/:id",
+    "status": 204,
+    "access": "fabricante"
+  },
+  {
+    "method": "GET",
+    "path": "/api/parceiros",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "POST",
+    "path": "/api/contato",
+    "status": 200,
+    "access": "public"
+  },
+  {
+    "method": "POST",
+    "path": "/api/solicitacoes",
+    "status": 201,
+    "access": "organizacao"
+  },
+  {
+    "method": "GET",
+    "path": "/api/solicitacoes",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "GET",
+    "path": "/api/fila",
+    "status": 200,
+    "access": "fabricante"
+  },
+  {
+    "method": "GET",
+    "path": "/api/solicitacoes/:protocolo",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/solicitacoes/:protocolo",
+    "status": 200,
+    "access": "organizacao"
+  },
+  {
+    "method": "POST",
+    "path": "/api/solicitacoes/:protocolo/aceitar",
+    "status": 200,
+    "access": "fabricante"
+  },
+  {
+    "method": "POST",
+    "path": "/api/solicitacoes/:protocolo/devolver",
+    "status": 200,
+    "access": "fabricante"
+  },
+  {
+    "method": "POST",
+    "path": "/api/solicitacoes/:protocolo/iniciar-producao",
+    "status": 200,
+    "access": "fabricante"
+  },
+  {
+    "method": "POST",
+    "path": "/api/solicitacoes/:protocolo/material-recebido",
+    "status": 200,
+    "access": "fabricante"
+  },
+  {
+    "method": "POST",
+    "path": "/api/solicitacoes/:protocolo/concluir-producao",
+    "status": 200,
+    "access": "fabricante"
+  },
+  {
+    "method": "POST",
+    "path": "/api/solicitacoes/:protocolo/aprovar",
+    "status": 200,
+    "access": "organizacao"
+  },
+  {
+    "method": "POST",
+    "path": "/api/solicitacoes/:protocolo/reprovar",
+    "status": 200,
+    "access": "organizacao"
+  },
+  {
+    "method": "GET",
+    "path": "/api/solicitacoes/:protocolo/historico",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "POST",
+    "path": "/api/solicitacoes/:protocolo/historico",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "GET",
+    "path": "/api/solicitacoes/:protocolo/arquivo3d",
+    "status": 200,
+    "access": "session"
+  },
+  {
+    "method": "GET",
+    "path": "/api/solicitacoes/:protocolo/historico/:indice/anexo",
+    "status": 200,
+    "access": "session"
+  }
+]

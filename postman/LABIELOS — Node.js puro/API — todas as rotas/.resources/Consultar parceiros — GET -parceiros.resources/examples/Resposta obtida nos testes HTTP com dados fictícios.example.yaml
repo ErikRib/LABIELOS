@@ -1,0 +1,67 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/parceiros"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Cookie
+      value: labielos_session={{session}}
+      description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "id": "6b0d08e959fbd347a21b30ed",
+          "nome": "Fabricante renomeado",
+          "cidade": "São Caetano - SP",
+          "status": "Disponível",
+          "impressoras": 1,
+          "impressoras_livres": 1,
+          "tecnologias": "FDM",
+          "materiais": "PLA",
+          "emProducao": 0,
+          "concluidas": 0,
+          "concluidas_com_voce": 0,
+          "lista_impressoras": [
+            {
+              "nome": "Impressora 1",
+              "modelo": "",
+              "tecnologia": "FDM",
+              "volume": "",
+              "materiais": "",
+              "status": "Disponível"
+            }
+          ],
+          "materiais_doacao": [
+            {
+              "material": "PLA",
+              "tipo": "Filamento",
+              "cor": "Branco",
+              "quantidade": 5,
+              "unidade": "kg",
+              "situacao": "Disponível"
+            }
+          ],
+          "enderecos": [
+            {
+              "nome": "Sede",
+              "cidade": "São Caetano/SP",
+              "endereco": "Rua Um, 1 · Centro, São Caetano/SP · CEP 09580000"
+            }
+          ],
+          "contato": {
+            "email": "pessoa2@example.test",
+            "telefone": "11999999999"
+          }
+        }
+      ]
+order: 1000

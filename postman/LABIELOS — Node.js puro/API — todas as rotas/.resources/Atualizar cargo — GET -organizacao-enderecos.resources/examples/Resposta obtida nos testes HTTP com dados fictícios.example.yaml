@@ -1,0 +1,34 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/organizacao/enderecos"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Cookie
+      value: labielos_session={{session}}
+      description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      [
+        {
+          "id": "98d5855b-72ff-43dc-a014-e52936a6e055",
+          "nome": "Sede",
+          "cep": "09580000",
+          "logradouro": "Rua Um",
+          "numero": "1",
+          "complemento": "",
+          "bairro": "Centro",
+          "cidade": "São Caetano",
+          "uf": "SP"
+        }
+      ]
+order: 1000

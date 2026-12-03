@@ -1,0 +1,25 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/organizations?q={{busca}}&tipo={{tipo}}"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "items": [
+          {
+            "id": "6b0d08e959fbd347a21b30ed",
+            "nome": "Org 2"
+          }
+        ]
+      }
+order: 1000

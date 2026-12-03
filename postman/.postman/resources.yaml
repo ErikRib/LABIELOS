@@ -1,0 +1,9 @@
+# Use this workspace to collaborate
+workspace:
+  id: abd0d5ab-9da1-45d2-8056-ae8d711fdab2
+
+localResources:
+  collections:
+    - ../LABIELOS — Node.js puro
+  environments:
+    - ../LABIELOS local — configure contas de teste.environment.yaml

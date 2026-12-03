@@ -1,0 +1,43 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/me"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Cookie
+      value: labielos_session={{session}}
+      description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "user": {
+          "id": "6b0d08e959fbd347a21b30e9",
+          "nome": "Pessoa",
+          "sobrenome": "1",
+          "email": "pessoa1@example.test",
+          "telefone": "",
+          "organizacao": "Org 1"
+        },
+        "memberships": [
+          {
+            "membership_id": "6b0d08e959fbd347a21b30eb",
+            "org_id": "6b0d08e959fbd347a21b30ea",
+            "organization": "Org 1",
+            "organization_type": "organizacao",
+            "organization_status": "active",
+            "role": "admin",
+            "membership_status": "active",
+            "job_title": "Coordenador"
+          }
+        ]
+      }
+order: 1000

@@ -1,0 +1,21 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/materiais/{{material_id}}"
+  method: DELETE
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Cookie
+      value: labielos_session={{session_fabricante}}
+      description: Token do cookie HttpOnly recebido no login. Postman também mantém cookies no cookie jar.
+response:
+  statusCode: 204
+  statusText: No Content
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: ""
+order: 1000

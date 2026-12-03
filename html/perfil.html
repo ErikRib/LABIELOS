@@ -24,8 +24,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- Conectado à API real (ver js/api.js); diferente do restante do
-         protótipo, esta página não funciona sem o back-end no ar. -->
+    <!-- js/api.js consulta o perfil na API Node.js; esta página exige servidor ativo e sessão válida. -->
     <script src="/js/api.js" defer></script>
     <script src="/js/navbar-painel.js" defer></script>
     <script src="/js/perfil.js" defer></script>
@@ -87,8 +86,17 @@
                             <input id="sobrenomePerfil" name="sobrenome" autocomplete="family-name" required
                                 maxlength="80">
                         </div>
+                        <div class="campo">
+                            <label for="telefonePerfil">Telefone</label>
+                            <input id="telefonePerfil" name="telefone" type="tel" autocomplete="tel"
+                                placeholder="(11) 99999-9999" maxlength="20">
+                        </div>
                     </div>
 
+                    <div class="perfil-form-rodape">
+                        <p id="mensagemPerfil" class="perfil-aviso" role="status"></p>
+                        <button class="btn btn-principal btn-acao" type="submit">Salvar alterações</button>
+                    </div>
                 </form>
             </article>
 
@@ -179,14 +187,6 @@
                 <button type="button" class="btn btn-acao btn-perigo-cheio" id="btnExcluirConta" disabled>Excluir minha conta</button>
             </section>
 
-        </div>
-
-        <!-- Ação de "Dados pessoais" fora do card, no fim da página: o
-             formulário (#formPerfil) continua lá dentro, este botão só
-             aponta pra ele via o atributo "form". -->
-        <div class="perfil-rodape-pagina">
-            <p id="mensagemPerfil" class="perfil-aviso" role="status"></p>
-            <button class="btn btn-principal btn-acao" type="submit" form="formPerfil">Salvar alterações</button>
         </div>
 
     </main>

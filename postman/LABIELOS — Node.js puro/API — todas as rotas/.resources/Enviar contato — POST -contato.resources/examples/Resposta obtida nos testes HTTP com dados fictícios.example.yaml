@@ -1,0 +1,31 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{base_url}}/api/contato"
+  method: POST
+  headers:
+    Accept: application/json
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "primeiroNome": "Usuário",
+        "segundoNome": "Teste",
+        "email": "{{email}}",
+        "assunto": "Teste da API",
+        "mensagem": "Mensagem de teste do Postman."
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "message": "Mensagem enviada! Responderemos no seu e-mail em breve."
+      }
+order: 1000

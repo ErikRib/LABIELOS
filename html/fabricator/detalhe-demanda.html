@@ -40,7 +40,6 @@
     }
   </script>
   <script src="/js/api.js" defer></script>
-  <script src="/js/paginacao.js" defer></script>
   <script src="/js/prototipo.js" defer></script>
   <script src="/js/fabricator.js" defer></script>
 </head>
@@ -132,7 +131,7 @@
               </div>
               <div class="campo amplo campo-arquivo">
                 <label for="arquivoRegistro">Anexar arquivo (opcional)</label>
-                <input id="arquivoRegistro" name="arquivo" type="file">
+                <input id="arquivoRegistro" name="arquivo" type="file" accept=".stl,.obj,.3mf,.step,.stp,.iges,.igs,.png,.jpg,.jpeg,.webp,.gif,.pdf">
               </div>
             </div>
             <div class="form-registro-acoes">
@@ -220,7 +219,7 @@
 
   <button class="btn-topo" id="btnTopo">↑</button>
 
-  <dialog class="modal modal-visualizador" id="modalVisualizarArquivo" data-fechar-fora="false">
+  <dialog class="modal modal-visualizador" id="modalVisualizarArquivo">
     <header class="modal-cabecalho">
       <div>
         <p>Arquivo 3D</p>

@@ -1,0 +1,29 @@
+$kind: collection
+description: "Todas as rotas da API. Cookies de sessão, JSON e multipart. Use banco/contas de teste. As rotas dependem do estado do fluxo: não execute esta coleção inteira em ordem sem preparar os dados. Instruções em postman/README.md."
+variables:
+  base_url: http://127.0.0.1:8000
+  email: usuario@example.test
+  senha: SenhaTeste123
+  nova_senha: NovaSenhaTeste123
+  novo_email: novo@example.test
+  email_organizacao: solicitante@example.test
+  senha_organizacao: SenhaTeste123
+  email_fabricante: fabricante@example.test
+  senha_fabricante: SenhaTeste123
+  session: ""
+  session_organizacao: ""
+  session_fabricante: ""
+  cnpj: "12345678000190"
+  org_id: ""
+  membership_id: ""
+  alvo_membership_id: ""
+  material_id: ""
+  impressora_id: ""
+  endereco_id: ""
+  protocolo: "#0001"
+  protocolo_url: "%230001"
+  codigo_cadastro: ""
+  codigo_recuperacao: ""
+  codigo_email: ""
+  busca: ""
+  tipo: fabricante

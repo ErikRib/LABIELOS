@@ -11,8 +11,7 @@
      o estoque da PRÓPRIA organização (adicionar, editar, remover).
 
    Quem decide o que cada organização enxerga é o back-end, a partir da
-   sessão (GET /api/materiais). Contrato completo em docs/backend.md,
-   seção "Materiais para doação".
+   sessão (GET /api/materiais). Contrato completo em docs/integracao-backend.md.
 
    Depende de js/api.js e js/prototipo.js (sessão, menu, escaparHTML,
    badgeClass).
@@ -28,7 +27,7 @@ function modoGestaoMateriais() {
   return document.body.dataset.materiaisModo === 'gestao';
 }
 
-// O back-end deve mandar "situacao" já calculada; este fallback usa a
+// O back-end devolve "situacao" calculada; a alternativa local usa a
 // mesma regra para o caso de ela não vir na resposta.
 function situacaoMaterial(m) {
   if (m.situacao) return m.situacao;
@@ -158,18 +157,15 @@ function renderTabelaMateriais() {
   const colunas = document.querySelectorAll('#tabelaMateriais thead th').length;
   const filtradas = materiais.filter(m => materialCorresponde(m, filtrosMateriais()));
 
-  renderComPaginacao({
-    chave: 'tabelaMateriais', tbody, itens: filtradas,
-    vazio: `<tr><td colspan="${colunas}" class="estado-vazio">${materiais.length ? 'Nenhum material encontrado com os filtros informados.' : 'Nenhum material cadastrado até o momento.'}</td></tr>`,
-    renderLinhas: pagina => pagina.map(linhaMaterial).join(''),
-  });
+  tbody.innerHTML = filtradas.length
+    ? filtradas.map(linhaMaterial).join('')
+    : `<tr><td colspan="${colunas}" class="estado-vazio">${materiais.length ? 'Nenhum material encontrado com os filtros informados.' : 'Nenhum material cadastrado até o momento.'}</td></tr>`;
 
   const contador = document.querySelector('#contadorMateriais');
   if (contador) contador.textContent = `${filtradas.length} de ${materiais.length} itens`;
 
   tbody.querySelectorAll('[data-editar-material]').forEach(b => b.addEventListener('click', () => abrirModalMaterial(b.dataset.editarMaterial)));
   tbody.querySelectorAll('[data-remover-material]').forEach(b => b.addEventListener('click', () => removerMaterial(b.dataset.removerMaterial)));
-  if (!tbody.dataset.pagOuvinte) { tbody.dataset.pagOuvinte = '1'; tbody.addEventListener('paginacao-mudou', renderTabelaMateriais); }
 }
 
 function prepararFiltrosMateriais() {

@@ -1,0 +1,19 @@
+{
+  "name": "labielos",
+  "version": "3.0.0",
+  "private": true,
+  "description": "LABIELOS — API HTTP em Node.js puro e MongoDB",
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node backend/servidor.js",
+    "dev": "node --watch backend/servidor.js",
+    "test": "node --test backend/testes/*.test.js",
+    "test:atlas": "node backend/scripts/testar-atlas.js",
+    "db:check": "node backend/scripts/verificar-banco.js",
+    "test:smoke": "node backend/scripts/verificar-servidor.js",
+    "db:indexes": "node backend/scripts/criar-indices.js",
+    "postman:generate": "node backend/scripts/criar-postman.js"
+  },
+  "dependencies": { "mongodb": "^7.0.0" }
+}
